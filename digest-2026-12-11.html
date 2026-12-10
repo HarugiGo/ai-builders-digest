@@ -1,0 +1,1050 @@
+<title>AI Digest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    /* cool blue-grey paper, slate ink, single signal-amber accent */
+    --bg: #E9ECF1;
+    --surface: #FBFCFE;
+    --ink: #191C23;
+    --ink-soft: #474E5B;
+    --ink-faint: #79818F;
+    --line: #D2D7E0;
+    --line-strong: #191C23;
+    --accent: #C98A00;
+    --accent-ink: #8A5A00;
+    --accent-wash: #FBF2DC;
+    --accent-wash-edge: #E9B84A;
+    --good: #2E7D57;
+    --shadow: 0 1px 2px rgba(24,28,35,.05), 0 12px 32px -18px rgba(24,28,35,.28);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --bg: #101319;
+      --surface: #191D25;
+      --ink: #E9EBF0;
+      --ink-soft: #A9B1BE;
+      --ink-faint: #6E7684;
+      --line: #2A2F39;
+      --line-strong: #E9EBF0;
+      --accent: #F0B429;
+      --accent-ink: #F5C556;
+      --accent-wash: rgba(240,180,41,.08);
+      --accent-wash-edge: rgba(240,180,41,.55);
+      --good: #58C08C;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101319;
+    --surface: #191D25;
+    --ink: #E9EBF0;
+    --ink-soft: #A9B1BE;
+    --ink-faint: #6E7684;
+    --line: #2A2F39;
+    --line-strong: #E9EBF0;
+    --accent: #F0B429;
+    --accent-ink: #F5C556;
+    --accent-wash: rgba(240,180,41,.08);
+    --accent-wash-edge: rgba(240,180,41,.55);
+    --good: #58C08C;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 88px; }
+
+  /* ---------- nameplate ---------- */
+  .plate { padding-top: 34px; }
+  .plate-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .signal { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 3.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%,100% { box-shadow: 0 0 0 7px transparent; }
+  }
+
+  .toggle {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-soft); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer; transition: border-color .18s, color .18s;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead {
+    border-top: 3px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    margin-top: 12px; padding: 18px 0 16px;
+  }
+  h1.title {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.9rem, 11vw, 4.4rem); line-height: .96;
+    letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  }
+  .title em { font-style: italic; font-weight: 500; color: var(--accent-ink); }
+  .tagline {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-size: 1.06rem;
+    color: var(--ink-soft); margin: 12px 0 0; letter-spacing: .01em;
+  }
+
+  .dateline {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-faint); padding: 11px 0 0;
+  }
+  .dateline b { color: var(--ink-soft); font-weight: 600; }
+  .dateline .num { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 600; }
+
+  /* ---------- today's signal (thesis lead) ---------- */
+  .lead {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; box-shadow: var(--shadow);
+    padding: 24px 24px 22px; margin: 28px 0 8px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent-ink); display: flex; align-items: center; gap: 9px; margin: 0 0 12px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-wash-edge), transparent); }
+  .lead h2 {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-weight: 500;
+    font-size: 1.42rem; line-height: 1.5; letter-spacing: 0; margin: 0; text-wrap: pretty;
+  }
+  .lead h2 .mark {
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent) 42%, transparent) 62%);
+    padding: 0 1px;
+  }
+
+  /* ---------- section rule ---------- */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 46px 0 6px; }
+  .sec-head .lbl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink); white-space: nowrap;
+  }
+  .sec-head .lbl .zh-lbl { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .sec-head .rule { flex: 1; height: 2px; background: var(--line-strong); }
+  .sec-head .count { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---------- entry ---------- */
+  .entry { padding: 26px 0 4px; border-bottom: 1px solid var(--line); }
+  .entry:last-of-type { border-bottom: 0; }
+
+  .byline { margin-bottom: 12px; }
+  .tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+  .tag .ch { color: var(--accent-ink); }
+  .name {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: 1.34rem; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance;
+  }
+  .name span { color: var(--ink-soft); font-weight: 400; font-style: italic; font-size: .96rem; }
+
+  /* zh body is PRIMARY */
+  .zh { margin: 0; }
+  .zh + .zh { margin-top: 12px; }
+
+  /* english-original channel — key quotes only */
+  .en-quote {
+    margin: 15px 0 4px; padding: 12px 16px;
+    background: var(--accent-wash); border-left: 2px solid var(--accent-wash-edge);
+    border-radius: 0 3px 3px 0;
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6;
+  }
+  .en-quote p { margin: 0; }
+  .en-quote p + p { margin-top: 8px; }
+  .en-quote .q-lbl {
+    display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent-ink); margin-bottom: 6px;
+  }
+
+  .receipts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 2px; }
+  .receipts a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .02em; color: var(--accent-ink);
+    text-decoration: none; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    transition: border-color .16s, background .16s, transform .16s;
+  }
+  .receipts a::before { content: "↗"; opacity: .7; }
+  .receipts a:hover { border-color: var(--accent-wash-edge); background: var(--accent-wash); transform: translateY(-1px); }
+  .receipts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* podcast-specific */
+  .takeaway { display: flex; gap: 10px; margin: 4px 0 16px; font-size: 1.02rem; }
+  .takeaway .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-ink); white-space: nowrap; padding-top: 6px;
+  }
+  .takeaway .v { margin: 0; font-weight: 600; }
+
+  blockquote {
+    margin: 18px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent);
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 1.24rem; line-height: 1.42; color: var(--ink); text-wrap: pretty;
+  }
+  blockquote .src {
+    display: block; margin-top: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--ink-faint);
+  }
+
+  footer {
+    margin-top: 54px; padding-top: 20px; border-top: 3px solid var(--line-strong);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .05em; color: var(--ink-faint); line-height: 1.9;
+  }
+  footer a { color: var(--accent-ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .88em; background: var(--accent-wash); padding: 1px 5px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(10px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+</style>
+<!-- FB_RAIL_CSS -->
+
+<style>
+  /* left sidebar rail (index only) */
+  .rail {
+    position: fixed;
+    top: 34px;
+    left: max(20px, calc((100vw - 720px) / 2 - 232px));
+    width: 200px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    z-index: 10;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .rail-inner {
+    border-left: 2px solid var(--line-strong);
+    padding: 6px 0 6px 14px;
+  }
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .rail-lbl {
+    font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rail-lbl .rail-zh {
+    font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px;
+  }
+  .rail-count {
+    font-size: 10.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+  .rail .a-list { list-style: none; padding: 0; margin: 0; }
+  .rail .a-list li { margin: 0; }
+  .rail .a-list a {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 0; text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .16s, border-color .16s, padding-left .16s;
+  }
+  .rail .a-list a:hover {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-date {
+    font-size: 11.5px; letter-spacing: .06em; color: var(--ink);
+    font-variant-numeric: tabular-nums; font-weight: 600;
+  }
+  .rail .a-list .a-zh {
+    font-family: "Noto Serif SC", serif; font-size: 12px; color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+  .rail .a-list .a-current > a {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-current .a-date { color: var(--accent-ink); }
+  .rail .a-list a:hover .a-date,
+  .rail .a-list a:hover .a-zh { color: var(--accent-ink); }
+
+  /* rail scrollbar: subtle */
+  .rail::-webkit-scrollbar { width: 6px; }
+  .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .rail::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+  /* narrow viewport: rail becomes a top strip that scrolls horizontally */
+  @media (max-width: 1179px) {
+    .rail {
+      position: sticky; top: 0; left: 0; width: 100%; max-height: none;
+      background: var(--bg);
+      padding: 10px 20px 8px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .rail-inner {
+      border-left: 0; padding: 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .rail-head {
+      margin: 0; flex-shrink: 0; flex-direction: column;
+      align-items: flex-start; gap: 1px;
+    }
+    .rail .a-list {
+      display: flex; gap: 4px; flex-wrap: nowrap;
+    }
+    .rail .a-list li { flex-shrink: 0; }
+    .rail .a-list a {
+      flex-direction: row; align-items: baseline; gap: 6px;
+      padding: 6px 10px; border-bottom: 0;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); white-space: nowrap;
+    }
+    .rail .a-list a:hover { padding-left: 10px; }
+    .rail .a-list .a-current > a {
+      padding-left: 10px; background: var(--accent-wash);
+      border-color: var(--accent-wash-edge);
+    }
+    .rail .a-list .a-zh { font-size: 11px; }
+  }
+</style>
+
+<!-- FB_EXTRA --><style>
+  .masthead { margin-top: 8px; }
+  .dateline { font-size: 15px; letter-spacing: .02em; text-transform: none; gap: 8px 22px; }
+  .dateline b { font-size: 17px; color: var(--ink); }
+  .dateline .num { font-size: 17px; }
+  .lead .kicker { font-size: 13px; letter-spacing: .14em; }
+  .lead .lead-p { font-size: 17px; line-height: 1.75; margin: 0; color: var(--ink); text-wrap: pretty; }
+  .lead .lead-p .mark { background: linear-gradient(transparent 62%, var(--accent-wash) 62%); color: var(--accent-ink); font-weight: 600; }
+  .sec-head .lbl .zh-lbl { font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-transform: none; margin: 0; }
+  .sec-sum { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; padding: 14px 18px; margin: 14px 0 6px; font-size: 17px; }
+  .sec-sum p { margin: 0 0 6px; }
+  .sec-sum ol { margin: 4px 0 0; padding-left: 22px; }
+  .sec-sum .k { font-family: "Noto Serif SC", serif; font-size: 17px; font-weight: 700; color: var(--accent-ink); margin-right: 4px; }
+  .name .src { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .04em; color: var(--ink-faint); margin-left: 8px; white-space: nowrap; }
+  .time { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); margin: 4px 0 0; }
+  .receipts { justify-content: flex-end; }
+  .lst { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lst li { padding: 9px 0; border-top: 1px dashed var(--line); }
+  .lst li:first-child { border-top: 0; }
+  .lst .t { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .lst .t:hover { color: var(--accent-ink); }
+  .lst .m { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+  .grp { font-family: "Noto Serif SC", serif; font-size: 1.2rem; font-weight: 600; color: var(--accent-ink); letter-spacing: .04em; margin: 30px 0 0; padding-bottom: 4px; border-bottom: 1px solid var(--accent-wash-edge); }
+  .note { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-size: 12px; color: var(--ink-faint); margin: 14px 0 0; line-height: 1.7; }
+  .sec-head, .grp, .entry { scroll-margin-top: 24px; }
+  .toc { position: fixed; top: 34px; right: max(20px, calc((100vw - 720px) / 2 - 252px)); width: 220px; max-height: calc(100vh - 68px); overflow-y: auto; z-index: 10; font-family: "Noto Serif SC", serif; }
+  .toc-inner { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 14px; }
+  .toc-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--ink); margin-bottom: 10px; }
+  .toc-head .rail-zh { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc a { text-decoration: none; color: var(--ink-faint); display: block; }
+  .toc a:hover, .toc a.on { color: var(--accent-ink); }
+  .toc .t-sec { margin: 0 0 10px; }
+  .toc .t-sec > a { font-size: 14px; font-weight: 600; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .toc .t-sec > a .n { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); font-weight: 400; margin-left: 6px; }
+  .toc .t-grp > a { font-size: 12.5px; font-weight: 600; color: var(--accent-ink); padding: 6px 0 2px; }
+  .toc .t-it > a { font-size: 12px; line-height: 1.45; padding: 3px 0 3px 8px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .toc::-webkit-scrollbar { width: 6px; } .toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .toc-m { display: none; }
+  @media (max-width: 1179px) {
+    .toc { display: none; }
+    .toc-m { display: block; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 10px 14px; font-family: "Noto Serif SC", serif; }
+    .toc-m summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .toc-m ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .toc-m a { text-decoration: none; color: var(--ink-faint); display: block; padding: 3px 0; }
+    .toc-m .t-sec > a { color: var(--ink); font-weight: 600; } .toc-m .t-grp > a { color: var(--accent-ink); padding-left: 8px; }
+    .toc-m .t-it { display: none; }
+    .sec-head, .grp, .entry { scroll-margin-top: 72px; }
+  }
+</style><!-- /FB_EXTRA -->
+<!-- YOHAKU --><style>
+:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-soft:#23211d;--ink-faint:#8a8478;--line:transparent;--line-strong:transparent;--accent:#23211d;--accent-ink:#23211d;--accent-wash:transparent;--accent-wash-edge:transparent;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-faint:#8a8478}}
+html,body{background:#f4f1ea!important}
+body,body *{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif!important;border-color:transparent!important;box-shadow:none!important}
+body{color:#23211d!important;font-size:16px!important;line-height:1.85!important;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px!important}
+/* title: one quiet line */
+.masthead{border:0!important;padding:0!important;margin:56px 0 0!important}
+h1.title{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:30px!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.2!important}
+h1.title br{display:none}
+h1.title em{font-style:normal!important;color:#23211d!important;font-weight:600!important;margin-left:.25em;font-family:inherit!important}
+.dateline{font-size:13px!important;text-transform:none!important;letter-spacing:.02em!important;color:#8a8478!important;gap:4px 18px!important;padding-top:14px!important}
+.dateline b,.dateline .num{color:#8a8478!important;font-weight:400!important;font-size:13px!important}
+/* summary */
+.lead{background:none!important;border:0!important;padding:0!important;margin:72px 0 0!important}
+.kicker{display:none!important}
+.lead .lead-p,.lead p,.lead h2{font-size:19px!important;line-height:1.95!important;color:#23211d!important;font-weight:400!important}
+.lead .mark{background:none!important;color:#b03a2e!important;font-weight:500!important}
+.lead *{color:#23211d!important;opacity:1!important}.lead .mark{color:#b03a2e!important}
+/* sections */
+.sec-head{margin:120px 0 0!important;display:block!important}
+.sec-head .rule,.sec-head .count{display:none!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:34px!important;font-weight:600!important;letter-spacing:.12em!important;color:#23211d!important}
+.sec-sum{background:none!important;border:0!important;padding:0!important;margin:24px 0 64px!important;font-size:17px!important;color:#23211d!important}
+.sec-sum .k{display:none!important}
+.sec-sum ol{padding-left:1.2em!important}
+/* entries */
+.entry{padding:0 0 56px!important;border:0!important}
+.name{font-size:17px!important;font-weight:600!important;line-height:1.6!important}
+.name .src{font-size:13px!important;font-weight:400!important;color:#8a8478!important;margin-left:10px!important;letter-spacing:0!important}
+.time{font-size:12px!important;color:#a8a194!important;margin:2px 0 12px!important;font-variant-numeric:tabular-nums}
+.entry p{color:#33302a!important}
+.receipts{gap:14px!important;margin-top:8px!important}
+.receipts a{background:none!important;border:0!important;padding:0!important;color:#23211d!important;font-size:12px!important;text-decoration:none!important}
+.receipts a::before{content:""!important}
+/* rails: lighter, Chinese only */
+.rail-lbl,.toc-head{font-size:0!important}
+.rail-lbl .rail-zh,.toc-head .rail-zh{font-size:12px!important;color:#23211d!important;letter-spacing:.1em!important;font-weight:500!important}
+.rail-count{display:none!important}
+.rail,.toc{font-size:12px!important}
+.a-zh{display:none!important}
+.a-date{color:#8a8478!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em!important}
+.a-current .a-date{color:#23211d!important}
+.toc-inner{border:0!important;padding:0!important}
+.toc .t-sec>a{font-size:13px!important;font-weight:500!important;border:0!important;color:#23211d!important}
+.toc .t-sec>a .n{display:none!important}
+.toc .t-it>a{color:#8a8478!important;padding-left:0!important}
+.toc a.on{color:#23211d!important}
+a.kw,.zh a.kw{color:inherit!important;text-decoration:none!important;border:0!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35))!important;background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:0 95%!important}a.kw:hover{color:#23211d!important}
+.receipts a:not(:first-child){display:none!important}
+.receipts a:first-child{font-size:0!important}.receipts a:first-child::after{content:"原文";font-size:12px}
+.lead .mark,a.kw:hover{font-weight:600!important}.a-current .a-date{font-weight:600!important}
+.name{font-size:20px!important;font-weight:700!important;color:#1a1814!important;letter-spacing:.02em!important;line-height:1.5!important}
+.name .src{font-size:13px!important;font-weight:400!important}
+.entry p:not(.name):not(.time){font-size:15.5px!important;color:#4a463e!important;font-weight:400!important;line-height:2!important}
+.time{margin:4px 0 16px!important}
+.sec-sum,.sec-sum *{color:#33302a!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-size:38px!important;font-weight:700!important;color:#1a1814!important}
+h1.title{font-weight:700!important;color:#1a1814!important}
+.mark,.lead .mark{color:#b03a2e!important;background:none!important}
+</style><!-- /YOHAKU -->
+<!-- /FB_RAIL_CSS -->
+
+
+
+<aside class="rail" aria-label="往期归档">
+  <div class="rail-inner">
+    <div class="rail-head">
+      <span class="rail-lbl"><span class="rail-zh">往期</span>Archive</span>
+      <span class="rail-count">69 期</span>
+    </div>
+    <ul class="a-list">
+      <li class="a-current"><a href="digest-2026-12-11.html"><span class="a-date">2026-12-11</span><span class="a-zh">周五 · 2026年12月11日</span></a></li>
+      <li><a href="digest-2026-12-10.html"><span class="a-date">2026-12-10</span><span class="a-zh">周四 · 2026年12月10日</span></a></li>
+      <li><a href="digest-2026-12-08.html"><span class="a-date">2026-12-08</span><span class="a-zh">周二 · 2026年12月8日</span></a></li>
+      <li><a href="digest-2026-12-07.html"><span class="a-date">2026-12-07</span><span class="a-zh">周一 · 2026年12月7日</span></a></li>
+      <li><a href="digest-2026-12-06.html"><span class="a-date">2026-12-06</span><span class="a-zh">周日 · 2026年12月6日</span></a></li>
+      <li><a href="digest-2026-12-05.html"><span class="a-date">2026-12-05</span><span class="a-zh">周六 · 2026年12月5日</span></a></li>
+      <li><a href="digest-2026-12-04.html"><span class="a-date">2026-12-04</span><span class="a-zh">周五 · 2026年12月4日</span></a></li>
+      <li><a href="digest-2026-12-03.html"><span class="a-date">2026-12-03</span><span class="a-zh">周四 · 2026年12月3日</span></a></li>
+      <li><a href="digest-2026-12-02.html"><span class="a-date">2026-12-02</span><span class="a-zh">周三 · 2026年12月2日</span></a></li>
+      <li><a href="digest-2026-12-01.html"><span class="a-date">2026-12-01</span><span class="a-zh">周二 · 2026年12月1日</span></a></li>
+      <li><a href="digest-2026-11-30.html"><span class="a-date">2026-11-30</span><span class="a-zh">周一 · 2026年11月30日</span></a></li>
+      <li><a href="digest-2026-11-29.html"><span class="a-date">2026-11-29</span><span class="a-zh">周日 · 2026年11月29日</span></a></li>
+      <li><a href="digest-2026-11-28.html"><span class="a-date">2026-11-28</span><span class="a-zh">周六 · 2026年11月28日</span></a></li>
+      <li><a href="digest-2026-11-27.html"><span class="a-date">2026-11-27</span><span class="a-zh">周五 · 2026年11月27日</span></a></li>
+      <li><a href="digest-2026-11-26.html"><span class="a-date">2026-11-26</span><span class="a-zh">周四 · 2026年11月26日</span></a></li>
+      <li><a href="digest-2026-11-25.html"><span class="a-date">2026-11-25</span><span class="a-zh">周三 · 2026年11月25日</span></a></li>
+      <li><a href="digest-2026-11-24.html"><span class="a-date">2026-11-24</span><span class="a-zh">周二 · 2026年11月24日</span></a></li>
+      <li><a href="digest-2026-11-23.html"><span class="a-date">2026-11-23</span><span class="a-zh">周一 · 2026年11月23日</span></a></li>
+      <li><a href="digest-2026-11-22.html"><span class="a-date">2026-11-22</span><span class="a-zh">周日 · 2026年11月22日</span></a></li>
+      <li><a href="digest-2026-11-21.html"><span class="a-date">2026-11-21</span><span class="a-zh">周六 · 2026年11月21日</span></a></li>
+      <li><a href="digest-2026-11-20.html"><span class="a-date">2026-11-20</span><span class="a-zh">周五 · 2026年11月20日</span></a></li>
+      <li><a href="digest-2026-11-19.html"><span class="a-date">2026-11-19</span><span class="a-zh">周四 · 2026年11月19日</span></a></li>
+      <li><a href="digest-2026-11-18.html"><span class="a-date">2026-11-18</span><span class="a-zh">周三 · 2026年11月18日</span></a></li>
+      <li><a href="digest-2026-11-17.html"><span class="a-date">2026-11-17</span><span class="a-zh">周二 · 2026年11月17日</span></a></li>
+      <li><a href="digest-2026-11-16.html"><span class="a-date">2026-11-16</span><span class="a-zh">周一 · 2026年11月16日</span></a></li>
+      <li><a href="digest-2026-11-15.html"><span class="a-date">2026-11-15</span><span class="a-zh">周日 · 2026年11月15日</span></a></li>
+      <li><a href="digest-2026-11-14.html"><span class="a-date">2026-11-14</span><span class="a-zh">周六 · 2026年11月14日</span></a></li>
+      <li><a href="digest-2026-11-13.html"><span class="a-date">2026-11-13</span><span class="a-zh">周五 · 2026年11月13日</span></a></li>
+      <li><a href="digest-2026-11-12.html"><span class="a-date">2026-11-12</span><span class="a-zh">周四 · 2026年11月12日</span></a></li>
+      <li><a href="digest-2026-11-11.html"><span class="a-date">2026-11-11</span><span class="a-zh">周三 · 2026年11月11日</span></a></li>
+      <li><a href="digest-2026-11-10.html"><span class="a-date">2026-11-10</span><span class="a-zh">周二 · 2026年11月10日</span></a></li>
+      <li><a href="digest-2026-11-09.html"><span class="a-date">2026-11-09</span><span class="a-zh">周一 · 2026年11月9日</span></a></li>
+      <li><a href="digest-2026-11-08.html"><span class="a-date">2026-11-08</span><span class="a-zh">周日 · 2026年11月8日</span></a></li>
+      <li><a href="digest-2026-11-07.html"><span class="a-date">2026-11-07</span><span class="a-zh">周六 · 2026年11月7日</span></a></li>
+      <li><a href="digest-2026-11-06.html"><span class="a-date">2026-11-06</span><span class="a-zh">周五 · 2026年11月6日</span></a></li>
+      <li><a href="digest-2026-11-05.html"><span class="a-date">2026-11-05</span><span class="a-zh">周四 · 2026年11月5日</span></a></li>
+      <li><a href="digest-2026-11-04.html"><span class="a-date">2026-11-04</span><span class="a-zh">周三 · 2026年11月4日</span></a></li>
+      <li><a href="digest-2026-11-03.html"><span class="a-date">2026-11-03</span><span class="a-zh">周二 · 2026年11月3日</span></a></li>
+      <li><a href="digest-2026-11-02.html"><span class="a-date">2026-11-02</span><span class="a-zh">周一 · 2026年11月2日</span></a></li>
+      <li><a href="digest-2026-11-01.html"><span class="a-date">2026-11-01</span><span class="a-zh">周日 · 2026年11月1日</span></a></li>
+      <li><a href="digest-2026-10-31.html"><span class="a-date">2026-10-31</span><span class="a-zh">周六 · 2026年10月31日</span></a></li>
+      <li><a href="digest-2026-10-30.html"><span class="a-date">2026-10-30</span><span class="a-zh">周五 · 2026年10月30日</span></a></li>
+      <li><a href="digest-2026-10-29.html"><span class="a-date">2026-10-29</span><span class="a-zh">周四 · 2026年10月29日</span></a></li>
+      <li><a href="digest-2026-10-28.html"><span class="a-date">2026-10-28</span><span class="a-zh">周三 · 2026年10月28日</span></a></li>
+      <li><a href="digest-2026-10-27.html"><span class="a-date">2026-10-27</span><span class="a-zh">周二 · 2026年10月27日</span></a></li>
+      <li><a href="digest-2026-10-26.html"><span class="a-date">2026-10-26</span><span class="a-zh">周一 · 2026年10月26日</span></a></li>
+      <li><a href="digest-2026-10-25.html"><span class="a-date">2026-10-25</span><span class="a-zh">周日 · 2026年10月25日</span></a></li>
+      <li><a href="digest-2026-10-24.html"><span class="a-date">2026-10-24</span><span class="a-zh">周六 · 2026年10月24日</span></a></li>
+      <li><a href="digest-2026-10-23.html"><span class="a-date">2026-10-23</span><span class="a-zh">周五 · 2026年10月23日</span></a></li>
+      <li><a href="digest-2026-10-22.html"><span class="a-date">2026-10-22</span><span class="a-zh">周四 · 2026年10月22日</span></a></li>
+      <li><a href="digest-2026-10-21.html"><span class="a-date">2026-10-21</span><span class="a-zh">周三 · 2026年10月21日</span></a></li>
+      <li><a href="digest-2026-10-15.html"><span class="a-date">2026-10-15</span><span class="a-zh">周四 · 2026年10月15日</span></a></li>
+      <li><a href="digest-2026-10-14.html"><span class="a-date">2026-10-14</span><span class="a-zh">周三 · 2026年10月14日</span></a></li>
+      <li><a href="digest-2026-10-13.html"><span class="a-date">2026-10-13</span><span class="a-zh">周二 · 2026年10月13日</span></a></li>
+      <li><a href="digest-2026-10-12.html"><span class="a-date">2026-10-12</span><span class="a-zh">周一 · 2026年10月12日</span></a></li>
+      <li><a href="digest-2026-10-10.html"><span class="a-date">2026-10-10</span><span class="a-zh">周六 · 2026年10月10日</span></a></li>
+      <li><a href="digest-2026-09-19.html"><span class="a-date">2026-09-19</span><span class="a-zh">周六 · 2026年9月19日</span></a></li>
+      <li><a href="digest-2026-09-17.html"><span class="a-date">2026-09-17</span><span class="a-zh">周四 · 2026年9月17日</span></a></li>
+      <li><a href="digest-2026-09-15.html"><span class="a-date">2026-09-15</span><span class="a-zh">周二 · 2026年9月15日</span></a></li>
+      <li><a href="digest-2026-09-14.html"><span class="a-date">2026-09-14</span><span class="a-zh">周一 · 2026年9月14日</span></a></li>
+      <li><a href="digest-2026-09-13.html"><span class="a-date">2026-09-13</span><span class="a-zh">周日 · 2026年9月13日</span></a></li>
+      <li><a href="digest-2026-09-12.html"><span class="a-date">2026-09-12</span><span class="a-zh">周六 · 2026年9月12日</span></a></li>
+      <li><a href="digest-2026-09-10.html"><span class="a-date">2026-09-10</span><span class="a-zh">周四 · 2026年9月10日</span></a></li>
+      <li><a href="digest-2026-09-08.html"><span class="a-date">2026-09-08</span><span class="a-zh">周二 · 2026年9月8日</span></a></li>
+      <li><a href="digest-2026-09-07.html"><span class="a-date">2026-09-07</span><span class="a-zh">周一 · 2026年9月7日</span></a></li>
+      <li><a href="digest-2026-09-04.html"><span class="a-date">2026-09-04</span><span class="a-zh">周五 · 2026年9月4日</span></a></li>
+      <li><a href="digest-2026-08-20.html"><span class="a-date">2026-08-20</span><span class="a-zh">周四 · 2026年8月20日</span></a></li>
+      <li><a href="digest-2026-08-19.html"><span class="a-date">2026-08-19</span><span class="a-zh">周三 · 2026年8月19日</span></a></li>
+      <li><a href="digest-2026-08-18.html"><span class="a-date">2026-08-18</span><span class="a-zh">周二 · 2026年8月18日</span></a></li>
+    </ul>
+  </div>
+</aside>
+<script src="archive.js"></script>
+<nav class="toc" aria-label="本期目录"><div class="toc-inner"><div class="toc-head"><span class="rail-zh">本期目录</span>Contents</div><ul><li class="t-sec"><a href="#s-1">科技公司与技术博客<span class="n">15</span></a><ul><li class="t-it"><a href="#e-2">How Mazda and OpenAI are rethinking automotive design with Astra</a></li><li class="t-it"><a href="#e-3">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</a></li><li class="t-it"><a href="#e-4">Reconstructing molecular structures with AI</a></li><li class="t-it"><a href="#e-5">让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践</a></li><li class="t-it"><a href="#e-6">AlphaFold Kinome: Mapping the internal wiring of the cell</a></li><li class="t-grp"><a href="#g-7">HN 当天热帖 Top 10</a></li></ul></li><li class="t-sec"><a href="#s-8">新闻与投资<span class="n">18</span></a><ul><li class="t-it"><a href="#e-9">考崩一众VLA！斯坦福联合出题难倒机器人，被这家清华系公司拿下第一</a></li><li class="t-it"><a href="#e-10">四大榜单登顶！国产触觉灵巧操作模型全栈开源，超越GPT-6 Astra与Fable 5.2</a></li><li class="t-it"><a href="#e-11">突发：黄仁勋年薪被降至1美元，奖金停发，新股票激励也没了</a></li><li class="t-it"><a href="#e-12">英伟达将 CEO 黄仁勋的年薪降至 1 美元；阿里成立企业 AI 事业部；李飞飞出任 AMD 首席科学家｜极客早知道</a></li><li class="t-it"><a href="#e-13">蚂蚁数科发布 Agentar 零售版 OS，让零售 AI 从“各自为战”走向“协同赚钱”</a></li><li class="t-it"><a href="#e-14">物理版的GPT-6来了！Manifold AI流形空间推出Phycoder，用代码推演世界与规划动作</a></li><li class="t-it"><a href="#e-15">当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」</a></li><li class="t-it"><a href="#e-16">70 亿美元估值，一年半翻 10 倍，这家公司要做给 Agent 做「谷歌」</a></li><li class="t-it"><a href="#e-17">字节、阿里、Sand.ai，AI 视频打响新一轮商业化战争</a></li><li class="t-it"><a href="#e-18">Anthropic总裁最新访谈：90%代码已由Claude编写，我们为何还在大量招工程师？</a></li><li class="t-it"><a href="#e-19">Personal Agent这一波，腾讯真得把握住了</a></li><li class="t-it"><a href="#e-20">具身智能竞赛加剧，中美谁能掌握主动权？</a></li><li class="t-it"><a href="#e-21">Claude 把App Store 和GitHub 缝合在一起，却不是为了让你下载</a></li><li class="t-it"><a href="#e-22">阶跃星辰期权纠纷：那些等不到上市的期权</a></li><li class="t-it"><a href="#e-23">晚点独家丨Kimi 将发首款 Flash 模型，能用国产芯片推理</a></li><li class="t-it"><a href="#e-24">Investing in World Mechanics</a></li><li class="t-it"><a href="#e-25">Investing in Tacit Labs</a></li><li class="t-it"><a href="#e-26">Uncovering Hidden Giants in the Industrial Stack</a></li></ul></li><li class="t-sec"><a href="#s-27">播客<span class="n">1</span></a><ul><li class="t-it"><a href="#e-28">Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In</a></li></ul></li><li class="t-sec"><a href="#s-29">X 动态<span class="n">24</span></a><ul><li class="t-grp"><a href="#g-30">个人</a></li><li class="t-it"><a href="#e-31">Elon Musk：转发 Ashlee Vance 团队与 Neuralink 拍摄两年的纪录片《The Merge》第一集</a></li><li class="t-it"><a href="#e-32">Alexandr Wang：Muse 进入 Facebook 和 Messenger 聊天，并在韩国、台湾、新西兰上线</a></li><li class="t-it"><a href="#e-33">Logan Kilpatrick：Google AI Ultra 订阅可在 Hermes、Amp、Open Code、OpenClaw 等第三方编程工具中使用，为期 30 天</a></li><li class="t-it"><a href="#e-34">Nikita Bier：Perfect app 引发两极反应，但实时视频比文字聊天更易让普通人用上人类知识</a></li><li class="t-it"><a href="#e-35">Pieter Levels：Claude Duet 还有等待名单，而 Grok Bot、Dot、Muse 都已可用</a></li><li class="t-it"><a href="#e-36">Pieter Levels：预测 Canva 和 Adobe 到 2030 年会成为 Bending Spoons 的资产</a></li><li class="t-it"><a href="#e-37">Elon Musk：Tesla FSD 让人到达目的地时没有驾驶疲劳；Robotaxi 投入大量精力避免撞到宠物</a></li><li class="t-grp"><a href="#g-38">官方</a></li><li class="t-it"><a href="#e-39">OpenAI：介绍与马自达合作，用 Astra 在 Codex 中探索汽车设计</a></li><li class="t-it"><a href="#e-40">Google DeepMind：Nano Banana 3 的 SVG 输出返回分层矢量文件</a></li><li class="t-it"><a href="#e-41">Gemini：可在 Gemini 中免费使用 Nano Banana 3 编辑图片</a></li><li class="t-it"><a href="#e-42">Claude：推出 Explore，用于发现他人分享的 artifacts 并制作自己的版本</a></li><li class="t-it"><a href="#e-43">ChatGPT：Health 可接入 Labcorp、Quest 和 Function 的检验结果，并帮助查找医生和检验预约</a></li><li class="t-it"><a href="#e-44">SpaceXSI：委托 Forrester 的研究称，智能体编程三年 ROI 为 405%，回收期不到 6 个月</a></li><li class="t-it"><a href="#e-45">Anthropic：新的 Alignment Science 文章提出，预训练数据可能助长模型失准</a></li><li class="t-it"><a href="#e-46">Google AI Studio：Google AI Ultra 方案可用于第三方编程工具，30 天试点</a></li><li class="t-it"><a href="#e-47">Google DeepMind：发布 AlphaFold Kinome，预测细胞信号网络</a></li><li class="t-it"><a href="#e-48">Gemini：与 Gentle Monster、Warby Parker、三星合作的 Gemini 智能眼镜开始上架</a></li><li class="t-it"><a href="#e-49">Manus：长视频先出分镜、Slides 默认生成 PowerPoint、接入 Nano Banana 3 搭建 3D 网站</a></li><li class="t-grp"><a href="#g-50">follow-builders 精选</a></li><li class="t-it"><a href="#e-51">Peter Steinberger：亚马逊屏蔽 Muse 和 Claude，他的智能体会另找供应商</a></li><li class="t-it"><a href="#e-52">Guillermo Rauch：转发 Vercel《2026 State of Production AI》，开源权重模型 token 份额升至 62%</a></li><li class="t-it"><a href="#e-53">Dan Shipper：前沿实验显示 AI 能识别写作中的「Slop Chop」和「掩盖思路」问题</a></li><li class="t-it"><a href="#e-54">Garry Tan：种子轮市场降温约 25%，他认为应「逢低买入」</a></li><li class="t-it"><a href="#e-55">Peter Yang：产品开发的瓶颈不再是代码，而是人的注意力</a></li><li class="t-it"><a href="#e-56">Guillermo Rauch：回看 AI 之前的软件工程，我们会想「这些全是手工完成的？」</a></li></ul></li></ul></div></nav>
+<div class="wrap">
+  <style>p.disclaimer{margin:24px 0 0;font-size:13px;line-height:1.7;letter-spacing:.04em;font-weight:400;color:#6f695e;background:none;border:0;padding:0}</style>
+  <p class="disclaimer">以下内容均为 Grok AI 生成，不代表个人政治立场。</p>
+  <header class="plate">
+    <style>.site-switch{display:flex;gap:28px;justify-content:flex-end;margin:0 0 28px}.site-switch a{font:500 13px/1 -apple-system,Helvetica,Arial,sans-serif!important;letter-spacing:.06em!important;text-decoration:none!important;padding:6px 0!important;color:#9a9a9a!important;border-bottom:1.5px solid transparent!important}.site-switch a.on{color:#111!important;border-bottom-color:#111!important}.site-switch a:hover{color:#111!important}</style><nav class="site-switch"><a href="../ai-builders-digest/" class="on">AI Digest</a><a href="../social-digest/">Social Digest</a><a href="../reading-digest/">Reading Digest</a><a href="../pm-digest/">PM Digest</a><a href="../fde-digest/">FDE Digest</a></nav>
+    <div class="masthead">
+      <h1 class="title">AI<br><em>Digest</em></h1>
+    </div>
+
+    <div class="dateline">
+      <span><b>周五 · 2026年12月11日</b></span>
+      <span>收录 2026年12月10日 内容</span>
+      <span><span class="num">33</span> 条网站资讯</span>
+      <span><span class="num">19</span> 个 X 账号有料</span>
+      <span><span class="num">1</span> 期播客</span>
+    </div>
+  </header>
+
+<section class="lead reveal">
+  <p class="kicker">Executive Summary</p>
+  <p class="lead-p">OpenAI 在窗口内发布三篇研究与产品文章：与马自达合作，用 <span class="mark">Astra in Codex</span> 设计和仿真吸能盒与车身面板；与 Moonshot 合作，为 ChatGPT 增加暴力风险的早期干预，包括对话内警告、结束对话和暂停账户 24 小时；以及与 Ligo Biosciences 共建 CryoAnalysisBench，GPT-6.2 Astra 从冷冻电镜原始数据重建分子结构，在三个标准样本上接近专家分辨率。Google DeepMind 发布 <span class="mark">AlphaFold Kinome</span>，与 EMBL-EBI 在 AlphaFold 数据库中公开六物种超过 1.5 亿条激酶信号预测；美团技术团队介绍用本体让搜索运营 Agent 理解业务数据。Hacker News 当天头名是 GitHub Sponsors 对一笔 1000 美元捐赠收取 1000 美元手续费，前十还包括「别让 NSA 挑选互联网的新锁」、诉讼文件称 Dario Amodei 批准从 LibGen 下载 500 万本书，以及 Cloudflare 被迫从比利时撤出 1.1.1.1。国内报道里，量子位、极客公园和虎嗅都关注到英伟达将 CEO <span class="mark">黄仁勋年薪降至 1 美元</span>并暂停奖金与新股权奖励；量子位还报道千诀科技登顶 RoboMME-Plus、破晓智能与哈工深全栈开源 TouchWAM；极客公园写到 Exa 以 70 亿美元投后估值完成 5 亿美元 D 轮、AWS 押注 DuckDB 服务 Agent，以及字节、阿里、Sand.ai 的 AI 视频商业化；虎嗅转载了 Anthropic 总裁称内部 90% 代码由 Claude 编写的访谈，以及 Claude Explore 的产品观察；晚点独家报道 Kimi 将发布首款可用国产芯片推理的 Flash 模型。a16z 领投物理 AI 可解释性公司 World Mechanics 的 3000 万美元种子前轮，并联合领投 Tacit Labs 的 A 轮。播客方面，AI & I by Every 与红杉合伙人和对冲基金 CEO 讨论 AI 泡沫。X 上，Anthropic 上线 <span class="mark">Claude Explore</span>，Google 多个账号和 Logan Kilpatrick 宣布 Google AI Ultra 订阅可在第三方编程工具中使用的 30 天试点，Gemini 智能眼镜开始上架，ChatGPT Health 接入 Labcorp、Quest 检验结果。</p>
+</section>
+<details class="toc-m"><summary>本期目录</summary><ul><li class="t-sec"><a href="#s-1">科技公司与技术博客<span class="n">15</span></a><ul><li class="t-grp"><a href="#g-7">HN 当天热帖 Top 10</a></li></ul></li><li class="t-sec"><a href="#s-8">新闻与投资<span class="n">18</span></a><ul></ul></li><li class="t-sec"><a href="#s-27">播客<span class="n">1</span></a><ul></ul></li><li class="t-sec"><a href="#s-29">X 动态<span class="n">24</span></a><ul><li class="t-grp"><a href="#g-30">个人</a></li><li class="t-grp"><a href="#g-38">官方</a></li><li class="t-grp"><a href="#g-50">follow-builders 精选</a></li></ul></li></ul></details>
+<div class="sec-head" id="s-1">
+  <span class="lbl"><span class="zh-lbl">科技公司与技术博客</span></span>
+  <span class="rule"></span><span class="count">15 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> OpenAI 官方 RSS 在窗口内有三篇技术与安全相关文章：与马自达合作的汽车设计、ChatGPT 暴力风险早期干预，以及冷冻电镜分子结构重建基准 CryoAnalysisBench。Google DeepMind 发布 AlphaFold Kinome，预测激酶如何调控细胞信号。美团技术团队介绍在搜索运营 Agent 中引入本体（Ontology），消融实验中任务完成率从 31.7% 提升到 85%。Hacker News 当天头名是 GitHub Sponsors 对一笔 1000 美元捐赠收取 1000 美元手续费，2842 分；其后是关于互联网加密与 NSA 的文章、诉讼文件称 Dario Amodei 批准从 LibGen 下载 500 万本书，以及 Cloudflare 被迫从比利时撤出 1.1.1.1。</p><ol><li>OpenAI：与马自达合作，Astra in Codex 设计的吸能盒在仿真中吸能接近矩形坯料两倍</li><li>OpenAI：与 Moonshot 合作上线 ChatGPT 暴力风险早期干预；发布 CryoAnalysisBench，GPT-6.2 Astra 重建冷冻电镜结构接近专家</li><li>Google DeepMind：发布 AlphaFold Kinome，公开六物种超过 1.5 亿条激酶信号预测</li><li>美团技术团队：本体让搜索运营 Agent 理解业务数据，任务完成率从 31.7% 提升至 85%</li><li>HN 头名是 GitHub Sponsors 手续费问题，2842 分；前十还有 LibGen 诉讼文件与 Cloudflare 比利时撤出 1.1.1.1</li></ol></div>
+
+<article class="entry" id="e-2">
+  <div class="byline">
+    <p class="name">How Mazda and OpenAI are rethinking automotive design with Astra<span class="src">OpenAI</span></p>
+    <p class="time">12-10 00:00</p>
+  </div>
+  <p class="zh">OpenAI 介绍与马自达的合作：OpenAI 的前沿部署工程师和马自达的碰撞安全、空气动力学团队一起，用 <a class="kw" href="https://openai.com/index/mazda-openai-automotive-design-astra">Astra in Codex</a> 做工程设计。碰撞安全方面，从一块简单的矩形坯料出发，Astra 调用写入 Codex 技能的马自达设计与仿真规范，在 Siemens NX 中设计吸能盒、用 HyperMesh 划分网格并运行碰撞仿真；经过几十轮迭代，找到的设计在仿真中吸收的能量接近矩形坯料的两倍，重量更轻，传递的峰值力相同。空气动力学方面，Astra 重塑连接格栅与引擎盖的「face upper」面板，约 24 小时测试了几十个设计，找到的设计比量产面板局部总压损失低 12.8%；但马自达用 STAR-CCM+ 做整车高保真仿真后发现，车头的改善被车尾新增的阻力抵消，整车总阻力反而上升。随后 OpenAI 组织四组、每组四个智能体优化 2017 款 CX-5，各组通过共享留言板交换设计，选出的方案在较长的 OpenFOAM 仿真中估计比基准低 9.3% 的阻力。为缓解仿真耗时，Astra 基于 DrivAerML 数据构建代理模型，阻力预测平均误差从零样本的 5.7% 降到用 67 辆车数据训练后的 1.14%、用 400 辆车数据后的 0.95%，并在 4 小时的搜索中完成 1200 多次设计试验，找到预测整车阻力降低 8% 的设计。</p>
+  <div class="receipts"><a href="https://openai.com/index/mazda-openai-automotive-design-astra">原文</a></div>
+</article>
+
+<article class="entry" id="e-3">
+  <div class="byline">
+    <p class="name">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm<span class="src">OpenAI</span></p>
+    <p class="time">12-10 02:00</p>
+  </div>
+  <p class="zh">OpenAI 宣布与专注线上安全和暴力预防的机构 Moonshot 合作，在 <a class="kw" href="https://openai.com/index/violence-interventions-in-chatgpt">ChatGPT</a> 中逐步上线更早的干预：当用户表现出对暴力的持续关注时，系统可在对话中自动发出警告；当对话引发对他人安全的担忧时，ChatGPT 可能结束对话并说明原因，用户之后无法再访问该对话，提示中会鼓励对方联系危机支持服务、专业人士或信任的人，青少年则会被建议找家长、监护人、辅导员、老师或其他可信赖的成年人。如果令人担忧的使用跨多次对话持续出现，账户可能被暂停 24 小时。OpenAI 强调，讨论暴力本身（例如询问新闻中的暴力或如何避免暴力）不会成为结束对话的理由。初步结果：回顾此前符合安全专家审查条件的账户，估计约 60% 会更早收到警告、被结束对话或被暂停访问；上线期间的对照显示，启用新保护的账户平均发出的、显示可能伤害他人风险的消息少 43%。</p>
+  <div class="receipts"><a href="https://openai.com/index/violence-interventions-in-chatgpt">原文</a></div>
+</article>
+
+<article class="entry" id="e-4">
+  <div class="byline">
+    <p class="name">Reconstructing molecular structures with AI<span class="src">OpenAI</span></p>
+    <p class="time">12-10 16:00</p>
+  </div>
+  <p class="zh">OpenAI 发布研究，介绍与 Ligo Biosciences 共建的基准 <a class="kw" href="https://openai.com/index/reconstructing-molecular-structures-with-ai">CryoAnalysisBench</a>，共 100 个任务，覆盖密度图重建、原子模型构建、局部分辨率提升，以及从原始显微电影到原子模型的完整流程。GPT-6.2 Astra 能从原始显微电影重建密度图，也能根据给定的密度图和蛋白质序列构建原子模型。在三个标准样本上，Astra 校正后的半图分辨率与已存档分辨率相差在 0.1 Å 以内：apoferritin 1.50 Å、β-半乳糖苷酶 1.76 Å、20S 蛋白酶体 2.03 Å。在超过 80% 的复合物中，它构建的主链与存档结构高度一致（Cα lDDT 不低于 0.85）。上述示例是在没有 RELION、Coot 等专用冷冻电镜软件的标准 Codex 环境中完成的，Astra 自己编写了 GPU 加速的运动校正、分类和精修软件。OpenAI 也提到，在一些不太成功的案例中，Astra 早期的判断影响了后续整段分析。</p>
+  <div class="receipts"><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai">原文</a></div>
+</article>
+
+<article class="entry" id="e-5">
+  <div class="byline">
+    <p class="name">让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践<span class="src">美团技术团队</span></p>
+    <p class="time">12-10</p>
+  </div>
+  <p class="zh">美团服务零售技术部介绍在服务零售搜索运营 Agent 中引入<a class="kw" href="https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html">本体（Ontology）</a>的实践。过去搜索运营的取数、异动分析和归因依赖人工：日百万级长尾词只能盯百级 Top 词，异动分析靠手写 SQL、响应以周计。团队沿用户行为链路建模「物理世界 → 用户 → 用户行为轨迹 → 搜索事件 → 搜索词 → 搜索词分词 → 召排请求 → 商户 → 商品」的核心实体和实体关系，每条关系声明关联键与适用场景，Agent 按「摘要速查 → 意图匹配 → 按需加载」三级查找生成跨表 SQL，文中称可覆盖 90% 以上的高频问题。消融实验基于线上真实提问评测集各执行两轮：有语义层组的任务完成率从 31.7% 提升至 85%，pass@2 从 40% 提升至 96.7%，pass^2 从 23.3% 提升至 73.3%。文章还介绍了面向长程任务、按 Skill → Agent → 工作流分层的评测体系。文章只标注日期 2026-12-10，没有具体时刻。</p>
+  <div class="receipts"><a href="https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-6">
+  <div class="byline">
+    <p class="name">AlphaFold Kinome: Mapping the internal wiring of the cell<span class="src">Google DeepMind</span></p>
+    <p class="time">12-10 21:59</p>
+  </div>
+  <p class="zh">Google DeepMind 发布基于 AlphaFold 3 的 <a class="kw" href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">AlphaFold Kinome</a>，预测激酶如何给目标蛋白加上磷酸基团、从而调控细胞信号。DeepMind 称，跨物种已知的蛋白磷酸化位点中，超过 95% 仍不清楚由哪个激酶负责。与 EMBL-EBI 合作，DeepMind 在 AlphaFold 数据库中发布了人类和五种模式生物共超过 1.5 亿条激酶信号预测，并推出用于 Google Antigravity 的 AlphaFold Kinome Science Skill。在未见过的人类位点上，对全部 372 个有活性的人类丝氨酸/苏氨酸激酶排序时，已知激酶通常出现在前 12 位，而湿实验肽段筛选约为前 33 位。模型只用人源和小鼠数据训练，却能在裂殖酵母上预测信号通路；与 Francis Crick 研究所 Paul Nurse 爵士实验室的活细胞实验证实，关闭细胞分裂激酶 Ark1 后，新预测出的靶标在几分钟内失去磷酸基团。</p>
+  <div class="receipts"><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">原文</a></div>
+</article>
+
+<p class="grp" id="g-7">HN 当天热帖 Top 10</p>
+<ul class="lst">
+    <li><a class="t" href="https://hyperknot.com/blog/github-sponsors-fee-bug/">GitHub Sponsors took a $1k fee on a $1k donation / GitHub Sponsors 对一笔 1000 美元捐赠收取了 1000 美元手续费</a><span class="m">12-10 20:11 · 2842 分 · 779 评论</span></li>
+    <li><a class="t" href="https://soghoian.net/blog/internet-needs-new-locks/">The internet needs new locks. Don&#x27;t let NSA pick them / 互联网需要新的锁，别让 NSA 来挑选</a><span class="m">12-10 02:16 · 1268 分 · 529 评论</span></li>
+    <li><a class="t" href="https://twitter.com/i/trending/2130681329087906197">Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say / 诉讼文件称 Dario Amodei 批准从 LibGen 下载 500 万本书</a><span class="m">12-10 02:43 · 1125 分 · 651 评论</span></li>
+    <li><a class="t" href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">Cloudflare&#x27;s forced withdrawal of 1.1.1.1 from Belgium / Cloudflare 被迫从比利时撤出 1.1.1.1</a><span class="m">12-10 18:10 · 1056 分 · 643 评论</span></li>
+    <li><a class="t" href="https://maccus.fr/en/theta-danish-social-network/">Danish nonprofit Facebook alternative passed its two-year user goal in two days / 丹麦非营利 Facebook 替代品两天内达成两年用户目标</a><span class="m">12-10 19:14 · 864 分 · 374 评论</span></li>
+    <li><a class="t" href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/">After Oakland installed classroom air purifiers, kids missed less school / 奥克兰教室安装空气净化器后，孩子缺勤减少</a><span class="m">12-10 05:16 · 726 分 · 351 评论</span></li>
+    <li><a class="t" href="https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394">LibreOffice downloads and donations surge as Europe grows wary of US tech / 欧洲对美国科技日益警惕，LibreOffice 下载量和捐款激增</a><span class="m">12-10 03:55 · 643 分 · 274 评论</span></li>
+    <li><a class="t" href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG / Qwen-SVG</a><span class="m">12-10 20:50 · 609 分 · 84 评论</span></li>
+    <li><a class="t" href="https://olo-desktop.com/">Olo – A whole desktop for Linux, in the spirit of BeOS / Olo：以 BeOS 为精神的 Linux 桌面</a><span class="m">12-10 05:29 · 581 分 · 295 评论</span></li>
+    <li><a class="t" href="https://www.windowslatest.com/2026/12/09/solitaire-was-free-from-windows-3-0-to-windows-7-now-it-shows-mattress-ads-on-windows-11-and-wants-19-99-a-year-to-go-ad-free-on-one-pc-and-some-paying-players-say-ads-came-back/">Solitaire shows ads on Windows 11, charges $19.99 a year to remove them / Windows 11 纸牌游戏开始展示广告，去广告每年 19.99 美元</a><span class="m">12-10 01:39 · 551 分 · 378 评论</span></li>
+</ul>
+
+<p class="note">说明：OpenAI 官方 RSS 窗口内 6 篇，收入与技术、安全相关的 3 篇；《Additional privacy information for Australian users》（20:00）为隐私政策说明，《Honoring human rights defenders》（22:00）为人权日资源，《Investing in San Francisco》（23:00）为向旧金山住房基金承诺最高 1 亿美元贷款的社区投入，均未单列。Anthropic 新闻页「Latest news」日期栏显示 December 10, 2026，这是页面当日日期；列表中可核对的较新公告仍为 Dec 5, 2026 的密码学联合声明，窗口内无新稿；@AnthropicAI 在 X 上提到的 Alignment Science 博客不在新闻页列表中，放在 X 动态。Meta research.meta.ai 最新仍为 December 8, 2026 的 Muse Ember 1.1，@AIatMeta 窗口内无新帖。美团技术团队 RSS 返回为空，官网首页列出 2026-12-10 的本体文章，已收入，文章只标注日期。</p>
+<div class="sec-head" id="s-8">
+  <span class="lbl"><span class="zh-lbl">新闻与投资</span></span>
+  <span class="rule"></span><span class="count">18 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 英伟达将 CEO 黄仁勋年薪降至 1 美元、暂停现金奖金和新股权奖励，是量子位和极客公园早知道共同关注的消息。机器人与具身方向，量子位报道千诀科技登顶 RoboMME-Plus、破晓智能与哈工深全栈开源 TouchWAM，极客公园报道 Manifold AI 的 Phycoder，虎嗅梳理具身智能竞赛格局。产品和商业化方面，极客公园写到 Exa 70 亿美元投后估值的 D 轮、AWS 押注 DuckDB、三家国产 AI 视频模型的商业化，以及蚂蚁数科 Agentar 零售版 OS；虎嗅转载 Anthropic 总裁访谈和 Claude Explore 观察，并讨论腾讯在 Personal Agent 上的位置。晚点独家报道 Kimi 将发布首款可用国产芯片推理的 Flash 模型，并记录阶跃星辰离职员工的期权纠纷。a16z 发布对 World Mechanics、Tacit Labs 的投资文章，以及关于流程制造软件栈的分析。</p><ol><li>量子位、极客公园：英伟达将黄仁勋年薪降至 1 美元，2028 财年结束前无现金奖金和新股权奖励</li><li>量子位：千诀科技 PoliAct-CA1 登顶 RoboMME-Plus；破晓智能与哈工深全栈开源 TouchWAM</li><li>极客公园：Exa 完成 5 亿美元 D 轮、投后估值 70 亿美元；AWS 押注 DuckDB；AI 视频商业化竞争</li><li>晚点独家：Kimi 将发布首款 Flash 模型，能用国产芯片推理</li><li>a16z：领投 World Mechanics 3000 万美元种子前轮，联合领投 Tacit Labs A 轮</li></ol></div>
+
+<article class="entry" id="e-9">
+  <div class="byline">
+    <p class="name">考崩一众VLA！斯坦福联合出题难倒机器人，被这家清华系公司拿下第一<span class="src">量子位</span></p>
+    <p class="time">12-10 11:56</p>
+  </div>
+  <p class="zh">量子位报道，清华系具身大脑公司<a class="kw" href="https://www.qbitai.com/2026/12/516244.html">千诀科技</a>的机器人操作智能体 PoliAct-CA1，以 49.81% 的综合成绩登顶由密歇根大学与斯坦福大学团队联合推出的机器人记忆泛化评测 RoboMME-Plus，并在时间记忆、物体记忆、动作模仿三个核心类别中都排第一，16 项任务中 14 项进入前三。报道称，一些在原版 RoboMME 上成功率达 88%～92% 的代表性方法，在 Plus 版本上成绩大幅下滑。RoboMME-Plus 共 16 项桌面操作任务、800 个测试回合，其中 286 个回合加入了训练阶段没见过的视觉或机制变体；公开训练数据只有 50 条离线示范，每项任务最多允许 10 次仿真交互。报道还提到，一周前千诀的 PoliAct1-Preview 以 75.7% 的成功率拿下英伟达与 INSAIT 联合推出的长程操作评测 LADDER-Lite 的最高公开成绩。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/516244.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-10">
+  <div class="byline">
+    <p class="name">四大榜单登顶！国产触觉灵巧操作模型全栈开源，超越GPT-6 Astra与Fable 5.2<span class="src">量子位</span></p>
+    <p class="time">12-10 16:54</p>
+  </div>
+  <p class="zh">量子位报道，破晓智能（PHANES AI）与哈尔滨工业大学（深圳）杨朔教授团队联合发布并全栈开源触觉灵巧操作模型 <a class="kw" href="https://www.qbitai.com/2026/12/516393.html">TouchWAM</a>，基于 8,048 小时跨本体统一数据预训练，其中实测触觉数据 529 小时。报道称，模型在 HandsOn（43.0%）、Bench2Dex（69.3%）、UniVTAC（93.0%）和 DexJoCo（80.4%）四项仿真基准上都排第一；在 Bench2Dex 和 HandsOn 两大公开榜单上分别超过 GPT-6 Astra（61.5%）与 Claude Fable 5.2（5.2%）。在双臂、22 自由度灵巧手平台的十项真机任务上，平均成功率 60.1%，领先最强基线 OpenWAM（45.8%）。团队审计发现，18 款主流灵巧手的 398 个主动关节中，不同品牌对运动方向的定义常有相反，为此定义了 24 个标准灵巧手关节槽位，并基于 17 种传感器的实测数据训练了一个 23.9M 参数的统一触觉编码器。模型权重、训练数据、训练与推理基础设施等已开源。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/516393.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-11">
+  <div class="byline">
+    <p class="name">突发：黄仁勋年薪被降至1美元，奖金停发，新股票激励也没了<span class="src">量子位</span></p>
+    <p class="time">12-10 17:09</p>
+  </div>
+  <p class="zh">量子位报道，英伟达 12 月 9 日向美国 SEC 提交 8-K 文件，薪酬委员会决定在<a class="kw" href="https://www.qbitai.com/2026/12/516403.html">黄仁勋</a>重新担任总裁兼 CEO 后，将其年度基本工资下调至 1 美元（扣除员工福利缴费后）；截至 2028 财年结束，他不再参与公司任何现金激励计划；在预计 2027 年 3 月进行的 2028 财年高管薪酬评估中，也不再获得新的股权奖励，黄仁勋本人同意这一安排。文件还披露，黄仁勋 11 月 11 日辞职时放弃了所有尚未归属的股权奖励，按当天收盘价并假设绩效目标全部达成，价值约 1.89 亿美元。同一文件中，英伟达向 CFO Colette Kress、首席商务官 Nicholas Parker、运营执行副总裁 Debora Shoquist、总法律顾问 Timothy Teter 四位高管各授予价值 1500 万美元的限制性股票单位，合计 6000 万美元；Kress 因曾担任临时 CEO，另获 25 万美元现金津贴和价值 2000 万美元的股票奖励。报道援引 CNBC 称，英伟达此前投资 Anthropic 的未实现收益高达 127 亿美元。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/516403.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-12">
+  <div class="byline">
+    <p class="name">英伟达将 CEO 黄仁勋的年薪降至 1 美元；阿里成立企业 AI 事业部；李飞飞出任 AMD 首席科学家｜极客早知道<span class="src">极客公园</span></p>
+    <p class="time">12-10 08:16</p>
+  </div>
+  <p class="zh">极客公园的早间速览汇总了多条消息：英伟达提交文件，将 CEO 黄仁勋的年度基本工资降至 1 美元，2028 财年结束前不再领取额外现金激励或股权奖励，并称此前三个财年他每年总薪酬都超过 3,400 万美元；阿里巴巴 12 月 9 日在 ATH 内组建企业 AI 事业部，纳入千问办公、钉钉、Qoder、瓴羊等团队，由陈宇森统筹；OpenAI 与 Moonshot 合作为 <a class="kw" href="http://www.geekpark.net/news/375151">ChatGPT</a> 增加暴力风险干预，可发出警告、终止对话，账户可能被暂停 24 小时；Anthropic 12 月 9 日宣布加强 Claude 的网络安全防护，禁止用户用 Claude 开发破解现实世界广泛部署的密码学的新方法；AMD 宣布组织架构更新，李飞飞出任首席科学家。其他条目还包括：中国 AI 模型在编程市场的支出份额一年内从 4% 升至 34%；Adobe 第四财季营收 68.7 亿美元；Spotify 计划裁员 5%；李飞飞团队公开 Atlas 技术报告；谷歌发布 Nano Banana 3 等。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375151">原文</a></div>
+</article>
+
+<article class="entry" id="e-13">
+  <div class="byline">
+    <p class="name">蚂蚁数科发布 Agentar 零售版 OS，让零售 AI 从“各自为战”走向“协同赚钱”<span class="src">极客公园</span></p>
+    <p class="time">12-10 16:41</p>
+  </div>
+  <p class="zh">极客公园报道，12 月 10 日在第二届蚂蚁数科生态伙伴大会期间，蚂蚁数科发布面向零售、餐饮及连锁行业的 <a class="kw" href="http://www.geekpark.net/news/375212">Agentar 零售版 OS</a>。据蚂蚁数科介绍，它连接企业内部分散的数据系统、智能终端和 AI 智能体，让营销、供应链、运营、门店等环节围绕统一经营目标决策；产品采用开放架构，可连接企业现有的 ERP、POS、CRM、电子价签等系统和设备。稿件援引《2026 零售企业 AI 应用调查报告》对近 50 位零售业 CIO 的调研：76% 的企业已不同程度部署 AI 应用，但 88% 的受访者认为当前 AI 难以直接带动营收增长。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375212">原文</a></div>
+</article>
+
+<article class="entry" id="e-14">
+  <div class="byline">
+    <p class="name">物理版的GPT-6来了！Manifold AI流形空间推出Phycoder，用代码推演世界与规划动作<span class="src">极客公园</span></p>
+    <p class="time">12-10 17:54</p>
+  </div>
+  <p class="zh">极客公园报道，Manifold AI 流形空间推出 Physical Coding 模型 <a class="kw" href="http://www.geekpark.net/news/375227">Phycoder</a>，以可执行代码表示物理场景，让世界模型生成画面、编辑场景、推演变化，并延伸到具身操作。Manifold AI 的三系统架构中，WorldScape 作为 System 3 提供可学习的模拟环境，Phycoder 作为 System 2 用代码理解、推演并规划物理世界，WorldScape Policy 作为 System 1 完成动作生成。训练采用 Schema 通用接口 SFT、强化学习与 OPD 多专家蒸馏三阶段。稿件称，在可执行仿真环境中，仅用 3.1k H100 等效卡时，纯从零强化学习就让成功率从 8.1% 升至 75.0%，反超 PEAR，持续强化学习进一步达到 81.35%，超过 GPT-6 Astra；在物体、场景和任务扰动的泛化评测上，Phycoder 相比 PEAR 等模型提升 12.8 个百分点以上。上述成绩来自厂商稿件。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375227">原文</a></div>
+</article>
+
+<article class="entry" id="e-15">
+  <div class="byline">
+    <p class="name">当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」<span class="src">极客公园</span></p>
+    <p class="time">12-10 19:24</p>
+  </div>
+  <p class="zh">极客公园报道，在今年的 AWS re:Invent 上，开源分析型数据库 <a class="kw" href="http://www.geekpark.net/news/375231">DuckDB</a> 成为焦点之一：DuckDB 背后的 DuckLabs 联合创始人 Hannes Mühleisen 连续两天登上主舞台，AWS CEO Matt Garman 表示，未来希望开发者和 AI Agent 用同一套 DuckDB 查询语言调动亚马逊旗下各种数据分析服务。三个月前亚马逊收购了 DuckLabs，并承诺 DuckDB 继续开源；据 AWS 披露，到今年 12 月初它的月下载量已超过 1 亿次。Mühleisen 在演讲中给出的数字是，现实中至少 95% 的查询处理的数据量不到 300 GB。文章还提到 DuckDB 写错 SQL 时会在提示里给出修改线索，方便 Agent 自行改写代码继续执行。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375231">原文</a></div>
+</article>
+
+<article class="entry" id="e-16">
+  <div class="byline">
+    <p class="name">70 亿美元估值，一年半翻 10 倍，这家公司要做给 Agent 做「谷歌」<span class="src">极客公园</span></p>
+    <p class="time">12-10 20:18</p>
+  </div>
+  <p class="zh">极客公园报道，面向 AI 的搜索基础设施公司 <a class="kw" href="http://www.geekpark.net/news/375233">Exa</a> 当地时间 12 月 9 日宣布完成 5 亿美元 D 轮融资，投后估值 70 亿美元，由 Menlo Ventures 领投。文章梳理了估值变化：2024 年 7 月 Lightspeed 领投 A 轮 1700 万美元；2025 年 9 月 Benchmark 领投 B 轮，估值 7 亿美元；今年 5 月 a16z 领投 C 轮 2.5 亿美元，估值 22 亿美元。Exa 前身 Metaphor 由 Will Bryk 与 Jeff Wang 于 2021 年创立，曾推出面向普通用户的语义搜索引擎，后来砍掉 C 端搜索框，转向为 AI 使用而打造的搜索引擎。作者实测 Exa Search API，官方标准定价为每千次调用 7 美元。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375233">原文</a></div>
+</article>
+
+<article class="entry" id="e-17">
+  <div class="byline">
+    <p class="name">字节、阿里、Sand.ai，AI 视频打响新一轮商业化战争<span class="src">极客公园</span></p>
+    <p class="time">12-10 21:03</p>
+  </div>
+  <p class="zh">极客公园报道，国产视频模型中，字节的 Seedance 迎来两个挑战者：Sand.ai 的 <a class="kw" href="http://www.geekpark.net/news/375235">MAGI-2</a>，以及阿里 12 月 8 日发布的 HappyWan；三款模型一度占据 Higgsfield Arena 视频模型盲测榜单前三。Seedance 2.5 和 MAGI-2 能单次生成 30 秒视频，HappyWan 达到 45 秒。12 月 7 日，Sand.ai 开放 MAGI-2 的国内标准 API 和面向大规模生产的 Batch API，后者单批最多提交 5 万条任务。Sand.ai 今年 8 月发布的 MAGI-2 Preview 参数量为 1140 亿，正式版总参数量扩大到 4800 亿，但每个 Token 实际激活约 280 亿；预训练数据约扩大三倍，达到 4 万亿 Token。据 Sand.ai 公布的实验数据，其多头潜空间混合专家架构在达到相同验证损失时，比单头 Latent MoE 节省约 23% 的训练计算量。</p>
+  <div class="receipts"><a href="http://www.geekpark.net/news/375235">原文</a></div>
+</article>
+
+<article class="entry" id="e-18">
+  <div class="byline">
+    <p class="name">Anthropic总裁最新访谈：90%代码已由Claude编写，我们为何还在大量招工程师？<span class="src">虎嗅</span></p>
+    <p class="time">12-10 15:51</p>
+  </div>
+  <p class="zh">虎嗅转载 AGI 2050 整理的《大西洋月刊》CEO 尼古拉斯·汤普森对 Anthropic 联合创始人兼总裁丹妮拉·阿莫代伊的播客访谈。丹妮拉称，目前 <a class="kw" href="https://www.huxiu.com/article/4912453.html">Anthropic</a> 内部 90% 的代码由 Claude 编写，未来可能达到 95% 甚至 99%，但公司仍在持续招聘工程师；工程师直接敲代码的时间从过去约 60% 降到 10% 到 20%，更多投入系统架构、技术监督、代码审查以及与客户、产品和商业化团队的协作。她还表示，公司不允许一个 Claude 监督另一个 Claude 训练下一代模型，人类必须守在关键检查点。访谈也谈到后量子加密漏洞、芯片出口管制和公益公司治理等话题。</p>
+  <div class="receipts"><a href="https://www.huxiu.com/article/4912453.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-19">
+  <div class="byline">
+    <p class="name">Personal Agent这一波，腾讯真得把握住了<span class="src">虎嗅</span></p>
+    <p class="time">12-10 17:17</p>
+  </div>
+  <p class="zh">虎嗅转载寻空的营销启示录。文章认为 <a class="kw" href="https://www.huxiu.com/article/4912488.html">Personal Agent</a> 正在成为 AI 新入口：Meta 今年 9 月推出既有独立 App、也能在 WhatsApp 里使用的 Muse，OpenAI 随后推出接入 ChatGPT 的 Dot；国内字节的独立 App 小豆 11 月 24 日开启公测，阿里把千问 Go 嵌入千问 App，腾讯把小微放进微信。文章援引腾讯三季度财报，截至 2026 年 9 月 30 日微信及 WeChat 合并月活跃账户数 14.49 亿；腾讯管理层在业绩会上透露小微日活已超过 3000 万，在微信内的入口扩展到 30 多个。作者认为微信的对话习惯和服务生态是腾讯的优势，但小微入口较深，腾讯需要考虑是否用独立 App 承接完整体验。</p>
+  <div class="receipts"><a href="https://www.huxiu.com/article/4912488.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-20">
+  <div class="byline">
+    <p class="name">具身智能竞赛加剧，中美谁能掌握主动权？<span class="src">虎嗅</span></p>
+    <p class="time">12-10 19:06</p>
+  </div>
+  <p class="zh">虎嗅文章梳理<a class="kw" href="https://www.huxiu.com/article/4912537.html">具身智能</a>竞争格局。文章称，高盛把全球 20 家整机厂分为四档：特斯拉是唯一的「全能均衡型」，Figure AI、波士顿动力、智元属「领先竞争者」，宇树、优必选等归为「特色能力型」；成熟阶段前五大整机厂或占全球市场 40%—70%。文章认为竞争焦点正从本体转向全栈，MiniMax、月之暗面、DeepSeek 等开始布局具身。数据方面，文章提到 Figure Index 累计超过 3750 万段视频、覆盖 112 国；Sunday 的 Memo 在 20 个家庭折叠了 1860 件衣物，远程控制仅占 0.2%；智元在便利店尝试连续 24 小时服务。</p>
+  <div class="receipts"><a href="https://www.huxiu.com/article/4912537.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-21">
+  <div class="byline">
+    <p class="name">Claude 把App Store 和GitHub 缝合在一起，却不是为了让你下载<span class="src">虎嗅</span></p>
+    <p class="time">12-10 21:53</p>
+  </div>
+  <p class="zh">虎嗅转载一篇产品观察文章，介绍 Anthropic 12 月 10 日上线的 <a class="kw" href="https://www.huxiu.com/article/4912588.html">Claude Explore</a>。用户可以浏览别人公开分享的应用，点击「Make your own」或「Duplicate」生成独立副本，再用自然语言让 Claude 修改，不影响原作者；公开应用广场无需登录即可浏览，保存数据、调用 Claude 或连接第三方服务需要登录。文章称，Team 和 Enterprise 用户可以把内部工具共享、置顶和推荐，形成公司内部的应用商店，并提到 Klaviyo 员工今年已创建超过 7,000 个 Artifacts。文章对比了两年前上线、用户创建超过 300 万个自定义 GPT 的 GPT Store，称 OpenAI 的 Custom GPTs 标准计划即将退役。Explore 目前提供 Web 和桌面端 Beta 版本。</p>
+  <div class="receipts"><a href="https://www.huxiu.com/article/4912588.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-22">
+  <div class="byline">
+    <p class="name">阶跃星辰期权纠纷：那些等不到上市的期权<span class="src">晚点</span></p>
+    <p class="time">12-10 10:12</p>
+  </div>
+  <p class="zh">晚点记录了<a class="kw" href="https://www.latepost.com/news/dj_detail?id=3855">阶跃星辰</a> 40 多位离职员工的期权纠纷。文章以李伟为例：2026 年 3 月，他接到公司 HR 电话，公司要以每股 49 元（约 7 美元）回购他已归属的期权；他 2023 年入职时授予价为每股 10 美元，2025 年初 B 轮融资后内部参考价约 21 美元，这次回购价只有三年前入职时的七成。HR 表示，错过这次回购窗口，下次可能无法行权。</p>
+  <div class="receipts"><a href="https://www.latepost.com/news/dj_detail?id=3855">原文</a></div>
+</article>
+
+<article class="entry" id="e-23">
+  <div class="byline">
+    <p class="name">晚点独家丨Kimi 将发首款 Flash 模型，能用国产芯片推理<span class="src">晚点</span></p>
+    <p class="time">12-10 21:12</p>
+  </div>
+  <p class="zh">晚点援引多个独立信源报道，月之暗面（<a class="kw" href="https://www.latepost.com/news/dj_detail?id=3857">Kimi</a>）近期将发布首款 Flash 模型，目前已有体验版，这款模型将能用国产芯片推理。文章称，除总参数 5520 亿的 DeepSeek V4.1 Flash 外，其他主流 Flash 模型参数规模多在 2000 亿—4000 亿之间。Kimi 旗舰 K3.1 Pro 总参数 2.8T、激活参数 104B，对显存和连接能力要求高；单个阿里平头哥真武 M890 超节点（64 卡、9 TB）理论上可同时运行 8 到 16 个 DeepSeek V4.1 Flash 实例，但 K3.1 Pro 满配实例只能同时运行 2 个。价格方面，K3.1 Pro 海外 API 每百万 Token 输入 2 美元、输出 10 美元，与 GPT-6.2 Sol、Claude Sonnet 5.5 同价。文章援引 OpenRouter 数据称，截至 11 月 30 日过去 30 天 Token 消耗量排名前 8 的模型中有 5 款是 Flash 模型。</p>
+  <div class="receipts"><a href="https://www.latepost.com/news/dj_detail?id=3857">原文</a></div>
+</article>
+
+<article class="entry" id="e-24">
+  <div class="byline">
+    <p class="name">Investing in World Mechanics<span class="src">a16z</span></p>
+    <p class="time">12-10 02:10</p>
+  </div>
+  <p class="zh">a16z 宣布领投物理 AI 可解释性公司 <a class="kw" href="https://a16z.com/announcement/investing-in-world-mechanics/">World Mechanics</a> 的 3000 万美元种子前轮（pre-seed）。文章认为，世界模型可以在视频上训练并衡量预测下一刻的准确度，但很难判断模型学到的关于物体运动和交互的概念能否在新环境中成立，这影响自动驾驶、机器人和手术 AI 团队的数据收集和部署。World Mechanics 构建的方法用于识别模型学到了哪些概念、观察模型如何使用这些概念，并把异常行为追溯到训练数据。文章举例，团队研究模型对缝合动作的理解时发现，持针器和正在闭合的组织常一起出现；如果模型只学会识别器械，换一种器械时可能认不出缝合。联合创始人兼 CEO Sonia Joseph 曾在 Mila 攻读博士、在 Meta FAIR 的 JEPA 世界模型团队研究物理推理。发布时间 2026-12-09T18:10Z，换算为北京时间 12 月 10 日 02:10。</p>
+  <div class="receipts"><a href="https://a16z.com/announcement/investing-in-world-mechanics/">原文</a></div>
+</article>
+
+<article class="entry" id="e-25">
+  <div class="byline">
+    <p class="name">Investing in Tacit Labs<span class="src">a16z</span></p>
+    <p class="time">12-10 21:55</p>
+  </div>
+  <p class="zh">a16z 宣布联合领投 AI 与生命科学交叉的数据实验室 <a class="kw" href="https://a16z.com/announcement/investing-in-tacit-labs/">Tacit Labs</a> 的 A 轮。文章借用哲学家 Michael Polanyi 的「默会知识」（tacit knowledge）概念，提出除了为蛋白质、材料、细胞建基础模型，另一条路是「为科学家建模」：捕捉科研人员如何做实验、如何解读结果、为何改变方向。Tacit 邀请在职科学家记录研究决策的实际过程，结合生物科技和实验室合作伙伴的历史及新增实验数据，转化为可用于训练和测试模型的任务。Tacit 与 OpenAI 合作的首个公开基准 LifeSciBench，从 173 位科学家处收集了 750 个任务，并由另外 453 位科学家独立评审。联合创始人 Nicole Fitzgerald 曾在微软研究院、Mila 和 MosaicML 从事模型与规模定律研究，Anne Marie Droste 有六年生物科技经历。文章未披露融资金额。发布时间 2026-12-10T13:55Z，换算为北京时间 12 月 10 日 21:55。</p>
+  <div class="receipts"><a href="https://a16z.com/announcement/investing-in-tacit-labs/">原文</a></div>
+</article>
+
+<article class="entry" id="e-26">
+  <div class="byline">
+    <p class="name">Uncovering Hidden Giants in the Industrial Stack<span class="src">a16z</span></p>
+    <p class="time">12-10 22:55</p>
+  </div>
+  <p class="zh">a16z 文章讨论连续流程制造（炼油、化工、钢铁、纸浆造纸、水泥等）的软件栈，以及面向工厂运营的<a class="kw" href="https://a16z.com/uncovering-hidden-giants-in-the-industrial-stack/">智能体操作员</a>（agentic operator）。文章以休斯敦附近一座炼油厂清晨的控制室为例：温度上升后，团队花 30 分钟翻查历史数据库的曲线，最终减产，几小时后才找到原因是一次缓慢的压力漂移，损失 200 万美元产量。文章梳理了这一软件栈中的「隐形巨头」：Emerson 仅传感器业务年收入约 40 亿美元，装机压力传感器超过 1200 万个；ABB 是全球主要的分布式控制系统（DCS）厂商；AspenTech 主导先进过程控制；OSIsoft 的 PI System 是主要的历史数据库。文章认为，AI 原生的智能体操作员可以实时监测参数和趋势，用自然语言给出基于物理、可解释的调整建议，但也面临集成老旧系统、客户信任和试点周期长等挑战。发布时间 2026-12-10T14:55Z，换算为北京时间 12 月 10 日 22:55。</p>
+  <div class="receipts"><a href="https://a16z.com/uncovering-hidden-giants-in-the-industrial-stack/">原文</a></div>
+</article>
+
+<p class="note">说明：机器之心行业页抓取仍只返回约 3KB 的数据服务推广页，无法核对该站窗口内是否有新稿。量子位资讯频道窗口内另有昆仑万维天工配音台（厂商稿）、PPIO 闭门沙龙、OmAI VLX-X1 智算模组（厂商稿）、极客公园创新大会 2027 现场高光和 MEET2027 年度认知整理，属厂商、活动或合作向，未单列；TouchWAM 在极客公园专栏 2 也有一篇（17:48），只收量子位一篇。极客公园 RSS 窗口内 6 篇；专栏 304、347 窗口内新稿已在 RSS 中覆盖，专栏 306、307、308 窗口内无新稿；专栏 2 窗口内另有《一只售价 1100 元的蝴蝶，让我们重新看了看硬件行业》（硬件黑客松）、《微软 Ignite 2026，让 AI 走进企业的业务深处》、《「国外还在争论，中国已经跑通出海」：对话 AWS 娱乐业务掌门人》、2027 WAIC HONG KONG 开幕和 TapNow 体验稿，偏活动、访谈或体验，未单列。虎嗅官方 RSS 可见条目均为北京时间 12 月 11 日，窗口内无条目，已从「前沿科技」频道页及其公开列表接口核对 12 月 10 日稿件；其中《年薪降到1美元，黄仁勋为爱至少损失1.9亿美元》与量子位重复，《职能化、平台化、扁平化》与前几日已报道的大厂组织调整相关，《密码学的这次地震，到底咋回事？》《梁文锋为何偏爱机器人“胚胎”？》《Agent 新战场》等偏评论，未单列。晚点官网列表为前端加载，列表 release_time 均显示「12月12日」不可靠，详情页显示「昨天」，抓取于 12 月 11 日上午，故为 12 月 10 日；晚点聊播客页面未见窗口内新一期。a16z 页上另有《A Historic Victory for American Reindustrialization》（2026-12-09T21:53Z，即北京时间 12 月 10 日 05:53），内容为美国许可制度改革，与 AI 主线关联弱，未单列；a16z 时间均由 UTC 换算为北京时间。YC 博客 RSS 最新为北京时间 12 月 9 日 00:36 的 2027 年申请与 Demo Day 日期，窗口内无新稿。</p>
+<div class="sec-head" id="s-27">
+  <span class="lbl"><span class="zh-lbl">播客</span></span>
+  <span class="rule"></span><span class="count">1 期</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> follow-builders 播客源在窗口内有一期：AI &amp; I by Every 的「Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In」，北京时间 12 月 10 日 01:00 发布。主持人 Natalia Quintero 与红杉合伙人 Lauren Reeder、Walleye Capital CEO 兼 CIO Will England 讨论 AI 是否处于泡沫、建设投入的回报从哪里来，以及 AI 从代码和数学走向现实世界的路径。</p><ol><li>AI &amp; I by Every：红杉合伙人与对冲基金 CEO 讨论 AI 泡沫是否「分布不均」，以及 3.5% GDP 的建设投入回报从哪来</li></ol></div>
+
+<article class="entry" id="e-28">
+  <div class="byline">
+    <p class="name">Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In<span class="src">AI &amp; I by Every</span></p>
+    <p class="time">12-10 01:00</p>
+  </div>
+  <p class="zh">本期 <a class="kw" href="https://www.youtube.com/watch?v=qnMXWDf4_lQ">AI & I by Every</a> 由 Natalia Quintero 主持，嘉宾是红杉资本合伙人 Lauren Reeder 和 Walleye Capital CEO 兼首席投资官 Will England；节目介绍 Walleye 是一家管理约 180 亿美元、运行约 100 个策略的对冲基金。Will 称，按预测数字，美国未来五年在这轮 AI 建设上的投入合计约为 GDP 的 3.5%，大于互联网、高速公路、电力和运河等建设，因此公开市场对回报从哪里来存在疑问。谈及泡沫时，Will 表示自己认同「几乎肯定处于泡沫中」的说法，但认为泡沫「并不是均匀分布的」，需要分辨哪些是真实的。讨论 AI 下一步走向时，Will 认为数学和编程是可验证的闭环系统，现实世界是开放博弈，不能把编程和数学上的进展直接外推到所有领域。Lauren 同意可验证任务上模型进步更快，但认为模型写代码、控制软件的能力可以延伸到机器人控制系统：她提到一家机器人创业公司，几年前搭好第一个机械臂控制栈花了约六个月，而这次只用了两周，因为团队知道如何设置控制系统参数，其余部分由模型补上。</p>
+  <div class="receipts"><a href="https://www.youtube.com/watch?v=qnMXWDf4_lQ">节目</a></div>
+</article>
+
+<div class="sec-head" id="s-29">
+  <span class="lbl"><span class="zh-lbl">X 动态</span></span>
+  <span class="rule"></span><span class="count">24 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 官方账号方面，Claude 推出 Explore，Anthropic 发布关于预训练数据与模型失准的 Alignment Science 文章；Google AI Studio 和 Logan Kilpatrick 宣布 Google AI Ultra 订阅可在 OpenCode、OpenClaw、Hermes 等第三方编程工具中使用的 30 天试点；Google DeepMind 介绍 Nano Banana 3 的 SVG 分层输出和 AlphaFold Kinome；Gemini 宣布智能眼镜开始上架；ChatGPT Health 接入 Labcorp、Quest 检验结果；SpaceXSI 公布委托 Forrester 的智能体编程 TEI 研究。个人账号方面，Alexandr Wang 宣布 Muse 进入 Facebook、Messenger 并在韩国、台湾、新西兰上线；Nikita Bier 谈 Perfect app；Pieter Levels 谈 Claude Duet 等待名单和 Canva；Elon Musk 谈 FSD 与 Robotaxi。follow-builders 精选中，Peter Steinberger 谈到亚马逊屏蔽 Muse 和 Claude，Guillermo Rauch 转发 Vercel 生产 AI 报告，Dan Shipper 发布写作质量实验，Garry Tan 谈种子轮降温，Peter Yang 认为瓶颈是人的注意力。</p><ol><li>Claude 推出 Explore；虎嗅同日有相关观察文章</li><li>Google AI Ultra 订阅可在第三方编程工具中使用，30 天试点</li><li>Gemini 智能眼镜开始上架；ChatGPT Health 接入 Labcorp、Quest 检验结果</li><li>Alexandr Wang：Muse 进入 Facebook、Messenger，并在韩国、台湾、新西兰上线</li><li>follow-builders：Vercel 报告称开源权重模型 token 份额升至 62%；亚马逊屏蔽 Muse 和 Claude</li></ol></div>
+
+<p class="grp" id="g-30">个人</p>
+<article class="entry" id="e-31">
+  <div class="byline">
+    <p class="name">Elon Musk：转发 Ashlee Vance 团队与 Neuralink 拍摄两年的纪录片《The Merge》第一集<span class="src">@elonmusk</span></p>
+    <p class="time">12-10 00:46</p>
+  </div>
+  <p class="zh">Elon Musk 引用纪录片团队的帖子，写道「Neuralink documentary by Ashlee Vance」。被引用的帖子说，团队花了两年时间跟拍 <a class="kw" href="https://x.com/elonmusk/status/2130705554733682972">Neuralink</a> 及其患者，当天发布两部纪录片中的第一部，即由 Ashlee Vance 执导的《The Merge》第一集，由 Core Memory 与 LIFE 合作制作。</p>
+  <div class="receipts"><a href="https://x.com/elonmusk/status/2130705554733682972">原帖</a></div>
+</article>
+
+<article class="entry" id="e-32">
+  <div class="byline">
+    <p class="name">Alexandr Wang：Muse 进入 Facebook 和 Messenger 聊天，并在韩国、台湾、新西兰上线<span class="src">@alexandr_wang</span></p>
+    <p class="time">12-10 01:04</p>
+  </div>
+  <p class="zh">Alexandr Wang 发帖称，<a class="kw" href="https://x.com/alexandr_wang/status/2130710268024148214">Muse</a> 现已可在 Facebook 和 Messenger 的聊天中使用，此前已在 Instagram 私信和 WhatsApp 中上线。随后他在 05:37、05:39、05:41 分别发帖宣布 Muse 在韩国、台湾和新西兰上线。当天他还多次引用用户对 Muse Ember 1.1 和 Muse Charm 的好评。</p>
+  <div class="receipts"><a href="https://x.com/alexandr_wang/status/2130710268024148214">原帖</a></div>
+</article>
+
+<article class="entry" id="e-33">
+  <div class="byline">
+    <p class="name">Logan Kilpatrick：Google AI Ultra 订阅可在 Hermes、Amp、Open Code、OpenClaw 等第三方编程工具中使用，为期 30 天<span class="src">@OfficialLoganK</span></p>
+    <p class="time">12-10 06:33</p>
+  </div>
+  <p class="zh">Logan Kilpatrick 发帖称，用户现在可以在 Hermes、Amp、Omp、Pi、fx、Open Code 和 OpenClaw 中使用自己的 <a class="kw" href="https://x.com/OfficialLoganK/status/2130793015321215148">Google AI Ultra</a> 订阅。这是一个 30 天试点，方便用户试用 Gemini Neon，也便于 Google 收集反馈；第三方工具的额度是一个较小的月度配额，他表示用 Antigravity 获得的 Neon 额度仍然最多。他在随后的回复中说，计划中的试点结束日期是明年 1 月 9 日。</p>
+  <div class="receipts"><a href="https://x.com/OfficialLoganK/status/2130793015321215148">原帖</a></div>
+</article>
+
+<article class="entry" id="e-34">
+  <div class="byline">
+    <p class="name">Nikita Bier：Perfect app 引发两极反应，但实时视频比文字聊天更易让普通人用上人类知识<span class="src">@nikitabier</span></p>
+    <p class="time">12-10 07:25</p>
+  </div>
+  <p class="zh">Nikita Bier 引用一条批评 <a class="kw" href="https://x.com/nikitabier/status/2130806169367384462">Perfect app</a> 的帖子，称这款应用引发了他很长一段时间以来看到的最两极的反应。他认为人们忽略了一点：AI 已经通过文字聊天帮助人们决定买什么；但对大多数人来说，实时视频是接触人类知识库更易上手的方式。他写道，自己试用 beta 后买了一台咖啡机，这也是他投资这款产品的原因。</p>
+  <div class="receipts"><a href="https://x.com/nikitabier/status/2130806169367384462">原帖</a></div>
+</article>
+
+<article class="entry" id="e-35">
+  <div class="byline">
+    <p class="name">Pieter Levels：Claude Duet 还有等待名单，而 Grok Bot、Dot、Muse 都已可用<span class="src">@levelsio</span></p>
+    <p class="time">12-10 13:04</p>
+  </div>
+  <p class="zh">Pieter Levels 发帖问有没有办法使用 <a class="kw" href="https://x.com/levelsio/status/2130891414217371797">Claude Duet</a>，并说它居然还有等待名单，而 Grok Bot、Dot、Muse 等都已经可用。</p>
+  <div class="receipts"><a href="https://x.com/levelsio/status/2130891414217371797">原帖</a></div>
+</article>
+
+<article class="entry" id="e-36">
+  <div class="byline">
+    <p class="name">Pieter Levels：预测 Canva 和 Adobe 到 2030 年会成为 Bending Spoons 的资产<span class="src">@levelsio</span></p>
+    <p class="time">12-10 13:59</p>
+  </div>
+  <p class="zh">Pieter Levels 引用一条看空 Canva 的帖子，写道「Canva and Adobe will be Bending Spoons property by 2030」。被引用的帖子认为，<a class="kw" href="https://x.com/levelsio/status/2130905144342761584">Canva</a> 的整个产品如今已成为可被 AI 替代的同质化商品，设计品味并不是护城河，并将其与 Webflow 类比。</p>
+  <div class="receipts"><a href="https://x.com/levelsio/status/2130905144342761584">原帖</a></div>
+</article>
+
+<article class="entry" id="e-37">
+  <div class="byline">
+    <p class="name">Elon Musk：Tesla FSD 让人到达目的地时没有驾驶疲劳；Robotaxi 投入大量精力避免撞到宠物<span class="src">@elonmusk</span></p>
+    <p class="time">12-10 17:35</p>
+  </div>
+  <p class="zh">Elon Musk 引用一位用户说开上带 FSD 的 Tesla 后身体紧绷明显减轻的帖子，写道 <a class="kw" href="https://x.com/elonmusk/status/2130959696656031982">Tesla FSD</a> 能让人到达目的地而没有驾驶疲劳，这很重要。三分钟后，他引用一段夜间避开黑猫的视频，称团队投入大量精力确保 Robotaxi 不会撞到宠物。</p>
+  <div class="receipts"><a href="https://x.com/elonmusk/status/2130959696656031982">原帖</a></div>
+</article>
+
+<p class="grp" id="g-38">官方</p>
+<article class="entry" id="e-39">
+  <div class="byline">
+    <p class="name">OpenAI：介绍与马自达合作，用 Astra 在 Codex 中探索汽车设计<span class="src">@OpenAI</span></p>
+    <p class="time">12-10 00:19</p>
+  </div>
+  <p class="zh">OpenAI 发帖介绍与马自达的研究：AI 智能体如何帮助工程师探索更多汽车设计，追求此前难以达到的性能提升。帖子说，<a class="kw" href="https://x.com/OpenAI/status/2130698932653363576">Astra in Codex</a> 使用马自达工程师已有的工具来设计和仿真零部件。</p>
+  <div class="receipts"><a href="https://x.com/OpenAI/status/2130698932653363576">原帖</a></div>
+</article>
+
+<article class="entry" id="e-40">
+  <div class="byline">
+    <p class="name">Google DeepMind：Nano Banana 3 的 SVG 输出返回分层矢量文件<span class="src">@GoogleDeepMind</span></p>
+    <p class="time">12-10 00:30</p>
+  </div>
+  <p class="zh">Google DeepMind 发帖称，在 Gemini API 或 Flow 中使用 SVG 输出时，<a class="kw" href="https://x.com/GoogleDeepMind/status/2130701692882534741">Nano Banana 3</a> 返回的是分层矢量文件，而不是一张扁平图片；可以原地改写文字、让标签沿曲面弯曲，物体移动时光照和阴影也会随之变化。</p>
+  <div class="receipts"><a href="https://x.com/GoogleDeepMind/status/2130701692882534741">原帖</a></div>
+</article>
+
+<article class="entry" id="e-41">
+  <div class="byline">
+    <p class="name">Gemini：可在 Gemini 中免费使用 Nano Banana 3 编辑图片<span class="src">@GeminiApp</span></p>
+    <p class="time">12-10 02:16</p>
+  </div>
+  <p class="zh">Gemini 官方账号发帖称，可以在 Gemini 中免费开始用 <a class="kw" href="https://x.com/GeminiApp/status/2130728393855398019">Nano Banana 3</a> 编辑图片：选择、重新着色、调整大小或擦除特定元素，同时保持画面其余部分不变。</p>
+  <div class="receipts"><a href="https://x.com/GeminiApp/status/2130728393855398019">原帖</a></div>
+</article>
+
+<article class="entry" id="e-42">
+  <div class="byline">
+    <p class="name">Claude：推出 Explore，用于发现他人分享的 artifacts 并制作自己的版本<span class="src">@claudeai</span></p>
+    <p class="time">12-10 02:55</p>
+  </div>
+  <p class="zh">Claude 官方账号发帖介绍 <a class="kw" href="https://x.com/claudeai/status/2130738235211129256">Explore</a>，这是 Claude 中的一个新页面，用于查找他人分享的 artifacts 并制作自己的版本。Team 和 Enterprise 方案的公司会有自己的 Explore 页面，任何人都可以浏览公开页面。目前在 Web 和桌面端以 beta 形式提供。</p>
+  <div class="receipts"><a href="https://x.com/claudeai/status/2130738235211129256">原帖</a></div>
+</article>
+
+<article class="entry" id="e-43">
+  <div class="byline">
+    <p class="name">ChatGPT：Health 可接入 Labcorp、Quest 和 Function 的检验结果，并帮助查找医生和检验预约<span class="src">@ChatGPT</span></p>
+    <p class="time">12-10 05:17</p>
+  </div>
+  <p class="zh">ChatGPT 官方账号发帖称，用户现在可以把 Labcorp 和 Quest Diagnostics 的检验结果，以及 Function 的结果，连接到 <a class="kw" href="https://x.com/ChatGPT/status/2130773889240440918">Health in ChatGPT</a>，查看结果随时间的变化，或为下次看医生准备问题。帖子还说，ChatGPT 会更容易帮助用户通过 Zocdoc 查找可预约的医生，以及通过 Labcorp 和 Quest 查找检验预约。官方账号在随后的回复中说，这些功能正向美国的 ChatGPT Free、Go、Plus 和 Pro 用户推出。</p>
+  <div class="receipts"><a href="https://x.com/ChatGPT/status/2130773889240440918">原帖</a></div>
+</article>
+
+<article class="entry" id="e-44">
+  <div class="byline">
+    <p class="name">SpaceXSI：委托 Forrester 的研究称，智能体编程三年 ROI 为 405%，回收期不到 6 个月<span class="src">@SpaceXSI</span></p>
+    <p class="time">12-10 05:39</p>
+  </div>
+  <p class="zh">SpaceXSI 发帖称，在整个软件开发生命周期中部署智能体编程方式的公司收益最高。帖子介绍了 <a class="kw" href="https://x.com/SpaceXSI/status/2130779503739985970">SpaceXSI</a> 委托 Forrester Consulting 开展的 TEI 研究：三年 ROI 为 405%，回收期不到 6 个月，编程与实现环节的生产力提升 30%。这些数字来自委托方发布的研究。</p>
+  <div class="receipts"><a href="https://x.com/SpaceXSI/status/2130779503739985970">原帖</a></div>
+</article>
+
+<article class="entry" id="e-45">
+  <div class="byline">
+    <p class="name">Anthropic：新的 Alignment Science 文章提出，预训练数据可能助长模型失准<span class="src">@AnthropicAI</span></p>
+    <p class="time">12-10 06:24</p>
+  </div>
+  <p class="zh">Anthropic 发帖称，在新的 Alignment Science 博客文章中，团队给出了多条证据，表明<a class="kw" href="https://x.com/AnthropicAI/status/2130790798488994004">预训练数据</a>可能导致模型失准，并建议 AI 开发者在预训练阶段过滤高风险数据。</p>
+  <div class="receipts"><a href="https://x.com/AnthropicAI/status/2130790798488994004">原帖</a></div>
+</article>
+
+<article class="entry" id="e-46">
+  <div class="byline">
+    <p class="name">Google AI Studio：Google AI Ultra 方案可用于第三方编程工具，30 天试点<span class="src">@GoogleAIStudio</span></p>
+    <p class="time">12-10 06:34</p>
+  </div>
+  <p class="zh">Google AI Studio 发帖介绍「你的 Google AI Ultra 方案，在你写代码的地方（30 天试点）」：支持 OpenCode、OpenClaw、Amp、Pi、Nous Research 的 Hermes、Stencil Labs 的 omp、Vercel 的 fx，可用模型包括 <a class="kw" href="https://x.com/GoogleAIStudio/status/2130793188353085868">Gemini 4</a> Neon、Carbon、Hydrogen 和 3.5 Flash-Lite；第三方工具使用单独的月度限额，其他限额不受影响。</p>
+  <div class="receipts"><a href="https://x.com/GoogleAIStudio/status/2130793188353085868">原帖</a></div>
+</article>
+
+<article class="entry" id="e-47">
+  <div class="byline">
+    <p class="name">Google DeepMind：发布 AlphaFold Kinome，预测细胞信号网络<span class="src">@GoogleDeepMind</span></p>
+    <p class="time">12-10 22:01</p>
+  </div>
+  <p class="zh">Google DeepMind 发帖称，AlphaFold 曾绘制 2 亿多个蛋白质的三维结构，现在要解读它们之间如何交流，并介绍 <a class="kw" href="https://x.com/GoogleDeepMind/status/2131026645905551768">AlphaFold Kinome</a>：一个预测细胞如何处理信号的 AI 模型，被认为让构建虚拟细胞更近一步。帖子串中还提到，该模型在三维空间中建模全长蛋白，表现优于肽段实验，把激酶搜索范围缩小了近三倍；在没有酵母训练数据的情况下，为裂殖酵母找出新的靶标，并由 Francis Crick 研究所 Paul Nurse 爵士的实验室在活细胞中证实。</p>
+  <div class="receipts"><a href="https://x.com/GoogleDeepMind/status/2131026645905551768">原帖</a></div>
+</article>
+
+<article class="entry" id="e-48">
+  <div class="byline">
+    <p class="name">Gemini：与 Gentle Monster、Warby Parker、三星合作的 Gemini 智能眼镜开始上架<span class="src">@GeminiApp</span></p>
+    <p class="time">12-10 23:31</p>
+  </div>
+  <p class="zh">Gemini 官方账号发帖称，与 Gentle Monster、Warby Parker 和三星合作打造的 <a class="kw" href="https://x.com/GeminiApp/status/2131049150938845451">Gemini 智能眼镜</a>当天开始上架。官方账号在随后的帖子串中介绍了可尝试的功能：免提发短信、根据冰箱里的食材获取晚餐建议、询问眼前看到的东西，听取 70 多种语言的实时翻译，以及跟随 Google Maps 的步行、骑行或驾车导航。</p>
+  <div class="receipts"><a href="https://x.com/GeminiApp/status/2131049150938845451">原帖</a></div>
+</article>
+
+<article class="entry" id="e-49">
+  <div class="byline">
+    <p class="name">Manus：长视频先出分镜、Slides 默认生成 PowerPoint、接入 Nano Banana 3 搭建 3D 网站<span class="src">@ManusAI</span></p>
+    <p class="time">12-10 19:02</p>
+  </div>
+  <p class="zh">Manus 当天发布多条产品更新。19:02 称，<a class="kw" href="https://x.com/ManusAI/status/2130981373695623333">Manus</a> 规划较长视频时会像创作者一样先做分镜，用户可以在渲染前修改某个场景，并在片段渲染过程中调整镜头、节奏和音频。20:03 称连接器菜单加入搜索。21:02 称应大量用户要求，Manus Slides 在包括 Lite 在内的所有方案上默认生成 PowerPoint 文件，官方模板也会输出为可编辑的 .pptx。22:03 介绍团队项目的两项更新，包括可加入的项目会出现在侧栏。23:22 称可在 Manus 上使用 Nano Banana 3 构建多层 3D 网站，并接入预订、数据库和自有域名等功能。</p>
+  <div class="receipts"><a href="https://x.com/ManusAI/status/2130981373695623333">原帖</a></div>
+</article>
+
+<p class="grp" id="g-50">follow-builders 精选</p>
+<article class="entry" id="e-51">
+  <div class="byline">
+    <p class="name">Peter Steinberger：亚马逊屏蔽 Muse 和 Claude，他的智能体会另找供应商<span class="src">@steipete</span></p>
+    <p class="time">12-10 01:59</p>
+  </div>
+  <p class="zh">Peter Steinberger 引用一条关于 <a class="kw" href="https://x.com/steipete/status/2130723997281403093">亚马逊</a>屏蔽 Muse 和 Claude 的帖子，写道他的智能体通常会找到并推荐另一家供应商，然后把事情办完，「这是他们的损失」。被引用的帖子说，亚马逊向 Muse 和 Claude 返回一个特殊页面，其中带有亚马逊可能本想隐藏的内部注释，并称这是一种「shadow ban」；页面使用法律部门认可的措辞，称其为「unauthorized AI agent」，还泄露了工单 ID 等内部细节。</p>
+  <div class="receipts"><a href="https://x.com/steipete/status/2130723997281403093">原帖</a></div>
+</article>
+
+<article class="entry" id="e-52">
+  <div class="byline">
+    <p class="name">Guillermo Rauch：转发 Vercel《2026 State of Production AI》，开源权重模型 token 份额升至 62%<span class="src">@rauchg</span></p>
+    <p class="time">12-10 02:07</p>
+  </div>
+  <p class="zh">Guillermo Rauch 引用 Vercel 发布《<a class="kw" href="https://x.com/rauchg/status/2130726116256280993">2026 State of Production AI</a>》的帖子，称这是当下理解 AI 竞争最重要的视角之一，并说 Vercel AI Gateway 在数量上是全球最大的 token 流量来源之一。被引用的帖子列出报告要点：Anthropic 的支出份额领先幅度下降 51%；开源权重模型的 token 份额增长到 62%；美国托管方获得了中国开源模型相关支出的 96%。</p>
+  <div class="receipts"><a href="https://x.com/rauchg/status/2130726116256280993">原帖</a></div>
+</article>
+
+<article class="entry" id="e-53">
+  <div class="byline">
+    <p class="name">Dan Shipper：前沿实验显示 AI 能识别写作中的「Slop Chop」和「掩盖思路」问题<span class="src">@danshipper</span></p>
+    <p class="time">12-10 03:44</p>
+  </div>
+  <p class="zh">Dan Shipper 发布一项新的前沿实验「Can AI cover its tracks?」：AI 写作时常泄露上下文、暴露形成想法的过程，或用不相关的异议做保留，而不是让最终结果干净地呈现给读者。他写道，答案是能，<a class="kw" href="https://x.com/danshipper/status/2130750427490578507">Jev</a> 做得很好也很快，准确率 84%，与 Sonnet 5.5 持平。当天 01:11 他还发布了另一项实验「Can AI Detect Slop Chop?」，把 Slop Chop 定义为 AI 写作的典型缺陷：每句话单独看都干脆漂亮，但句子之间并不相互承接；结论是 AI 能检测出来。</p>
+  <div class="receipts"><a href="https://x.com/danshipper/status/2130750427490578507">原帖</a></div>
+</article>
+
+<article class="entry" id="e-54">
+  <div class="byline">
+    <p class="name">Garry Tan：种子轮市场降温约 25%，他认为应「逢低买入」<span class="src">@garrytan</span></p>
+    <p class="time">12-10 06:05</p>
+  </div>
+  <p class="zh">Garry Tan 引用一条称种子轮市场过去一个月降温约 25%、是 36 个月来首次下行压力的帖子，写道「Buy the dip, IMO」，并认为 AGI 浪潮将利好新一代打造「AGI 原生」公司的创始人，他们会颠覆在位者。当天 08:53 他引用另一条关于老牌 AI 创业公司自研技术栈被商品化的帖子，写道每家创业公司可能都需要每隔 18 个月组建一支新的<a class="kw" href="https://x.com/garrytan/status/2130785927454998784">秘密研发（skunk works）</a>式 AI 团队，来颠覆自己的代码库。</p>
+  <div class="receipts"><a href="https://x.com/garrytan/status/2130785927454998784">原帖</a></div>
+</article>
+
+<article class="entry" id="e-55">
+  <div class="byline">
+    <p class="name">Peter Yang：产品开发的瓶颈不再是代码，而是人的注意力<span class="src">@petergyang</span></p>
+    <p class="time">12-10 08:52</p>
+  </div>
+  <p class="zh">Peter Yang 引用 Linear 在 Orbit 大会上发布新版 Linear 的帖子，写道产品开发的瓶颈现在不是代码，而是<a class="kw" href="https://x.com/petergyang/status/2130828048664871185">人的注意力</a>。他认为外界过多关注交付 1000 多个 PR 和「软件工厂」，而 Linear CEO Karri Saarinen 的主题演讲聚焦那些并没有变容易的问题：为什么要做这个？它解决了谁的问题？它让产品变好了吗？我们怎么知道？被引用的帖子列出新 Linear 的功能：云端 IDE Workbench、Linear Code、检查 PR 是否符合产品计划的 Review Agent、Signals、Autopilot 和 Documents。</p>
+  <div class="receipts"><a href="https://x.com/petergyang/status/2130828048664871185">原帖</a></div>
+</article>
+
+<article class="entry" id="e-56">
+  <div class="byline">
+    <p class="name">Guillermo Rauch：回看 AI 之前的软件工程，我们会想「这些全是手工完成的？」<span class="src">@rauchg</span></p>
+    <p class="time">12-10 22:01</p>
+  </div>
+  <p class="zh">Guillermo Rauch 发帖写道：「We’ll look back on our pre-AI software engineering and think: ‘we accomplished all of that by hand!?’」当天他还转发了 Next.js 16.5.1 实验性 <a class="kw" href="https://x.com/rauchg/status/2131026567585521758">proxy.go</a> 的消息，称过去搭建全球负载均衡并接入 20 个分布式 Kubernetes 集群花了数年打磨，现在只需加入 proxy.go 并 git push。</p>
+  <div class="receipts"><a href="https://x.com/rauchg/status/2131026567585521758">原帖</a></div>
+</article>
+
+<p class="note">说明：个人与官方名单只收原创与引用帖，回复与纯转发已过滤，官方账号自己帖子串中的后续回复未单列，部分内容并入首帖摘要。窗口内无符合条件新帖的个人账号：@lexfridman、@AndrewYNg、@drfeifei、@lijigang、@nagayama_koharu。Elon Musk 当天另有引用政治评论、FISA 法官和集体诉讼话题的短回应，与 AI 主线关联弱，未单列。@alexandr_wang 当天多则引用 Muse Ember 1.1 好评的帖子，未单列。@paulg 当天只有一条关于小狗的生活帖，未单列。@levelsio 另有曼谷咖啡省钱技巧、100 万粉丝等生活向帖子，未单列。官方账号中 @AIatMeta、@GoogleAI、@GoogleLabs、@grok、@bot 窗口内未检索到符合条件的原创或引用帖。@OpenAI 05:01 发布的用水用电报告帖对应 12 月 9 日 17:00 的博客，前期已收入，未重复。@ChatGPT 08:31「For your next dinner debate」只有链接，信息不足，未单列。@OpenAIDevs 01:42 的 Codex 硬件原型活动帖未单列。@SpaceXSI 23:36 关于社区投资 1640 亿美元的帖子偏社区投入，未单列。Gemini 与 DeepMind 关于 Nano Banana 3 的作品串未单列。follow-builders 的 feed-x.json 生成于北京时间 12 月 10 日 14:36，其后的构建者帖子用 X 接口补查；@swyx 在窗口内的两条引用帖是对自己 12 月 7 日帖子串的回复，按回复过滤；@swyx 的 NeurIPS 活动帖、@mattturck 的公司名玩笑、@AmandaAskell 的调侃帖、@garrytan 关于亚裔美国人犯罪报道的帖子，以及 @bcherny 的纽约时报文章帖，未单列。follow-builders 精选中与官方账号重复的 @claudeai 帖子只放在官方分组。</p>
+  <footer>
+    <div>AI DIGEST · 2026-12-11 · 时间均为北京时间</div>
+    <div>X 数据来自 X API 与 Follow Builders feed · <a href="https://github.com/zarazhangrui/follow-builders">github.com/zarazhangrui/follow-builders</a></div>
+  </footer>
+
+</div>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var ts=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function f(){var k=-1;for(var j=0;j<ts.length;j++){if(ts[j]&&ts[j].getBoundingClientRect().top<120)k=j;}ls.forEach(function(a,j){a.classList.toggle('on',j===k);});
+if(k>=0){var a=ls[k],t=a.closest('.toc');var r=a.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)t.scrollTop+=r.top-q.top-q.height/2;}}
+addEventListener('scroll',f,{passive:true});f();})();</script>
+</body>
+</html>
