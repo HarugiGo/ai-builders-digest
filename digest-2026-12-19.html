@@ -1,0 +1,1039 @@
+<title>AI Digest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    /* cool blue-grey paper, slate ink, single signal-amber accent */
+    --bg: #E9ECF1;
+    --surface: #FBFCFE;
+    --ink: #191C23;
+    --ink-soft: #474E5B;
+    --ink-faint: #79818F;
+    --line: #D2D7E0;
+    --line-strong: #191C23;
+    --accent: #C98A00;
+    --accent-ink: #8A5A00;
+    --accent-wash: #FBF2DC;
+    --accent-wash-edge: #E9B84A;
+    --good: #2E7D57;
+    --shadow: 0 1px 2px rgba(24,28,35,.05), 0 12px 32px -18px rgba(24,28,35,.28);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --bg: #101319;
+      --surface: #191D25;
+      --ink: #E9EBF0;
+      --ink-soft: #A9B1BE;
+      --ink-faint: #6E7684;
+      --line: #2A2F39;
+      --line-strong: #E9EBF0;
+      --accent: #F0B429;
+      --accent-ink: #F5C556;
+      --accent-wash: rgba(240,180,41,.08);
+      --accent-wash-edge: rgba(240,180,41,.55);
+      --good: #58C08C;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101319;
+    --surface: #191D25;
+    --ink: #E9EBF0;
+    --ink-soft: #A9B1BE;
+    --ink-faint: #6E7684;
+    --line: #2A2F39;
+    --line-strong: #E9EBF0;
+    --accent: #F0B429;
+    --accent-ink: #F5C556;
+    --accent-wash: rgba(240,180,41,.08);
+    --accent-wash-edge: rgba(240,180,41,.55);
+    --good: #58C08C;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 88px; }
+
+  /* ---------- nameplate ---------- */
+  .plate { padding-top: 34px; }
+  .plate-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .signal { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 3.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%,100% { box-shadow: 0 0 0 7px transparent; }
+  }
+
+  .toggle {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-soft); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer; transition: border-color .18s, color .18s;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead {
+    border-top: 3px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    margin-top: 12px; padding: 18px 0 16px;
+  }
+  h1.title {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.9rem, 11vw, 4.4rem); line-height: .96;
+    letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  }
+  .title em { font-style: italic; font-weight: 500; color: var(--accent-ink); }
+  .tagline {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-size: 1.06rem;
+    color: var(--ink-soft); margin: 12px 0 0; letter-spacing: .01em;
+  }
+
+  .dateline {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-faint); padding: 11px 0 0;
+  }
+  .dateline b { color: var(--ink-soft); font-weight: 600; }
+  .dateline .num { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 600; }
+
+  /* ---------- today's signal (thesis lead) ---------- */
+  .lead {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; box-shadow: var(--shadow);
+    padding: 24px 24px 22px; margin: 28px 0 8px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent-ink); display: flex; align-items: center; gap: 9px; margin: 0 0 12px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-wash-edge), transparent); }
+  .lead h2 {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-weight: 500;
+    font-size: 1.42rem; line-height: 1.5; letter-spacing: 0; margin: 0; text-wrap: pretty;
+  }
+  .lead h2 .mark {
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent) 42%, transparent) 62%);
+    padding: 0 1px;
+  }
+
+  /* ---------- section rule ---------- */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 46px 0 6px; }
+  .sec-head .lbl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink); white-space: nowrap;
+  }
+  .sec-head .lbl .zh-lbl { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .sec-head .rule { flex: 1; height: 2px; background: var(--line-strong); }
+  .sec-head .count { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---------- entry ---------- */
+  .entry { padding: 26px 0 4px; border-bottom: 1px solid var(--line); }
+  .entry:last-of-type { border-bottom: 0; }
+
+  .byline { margin-bottom: 12px; }
+  .tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+  .tag .ch { color: var(--accent-ink); }
+  .name {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: 1.34rem; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance;
+  }
+  .name span { color: var(--ink-soft); font-weight: 400; font-style: italic; font-size: .96rem; }
+
+  /* zh body is PRIMARY */
+  .zh { margin: 0; }
+  .zh + .zh { margin-top: 12px; }
+
+  /* english-original channel — key quotes only */
+  .en-quote {
+    margin: 15px 0 4px; padding: 12px 16px;
+    background: var(--accent-wash); border-left: 2px solid var(--accent-wash-edge);
+    border-radius: 0 3px 3px 0;
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6;
+  }
+  .en-quote p { margin: 0; }
+  .en-quote p + p { margin-top: 8px; }
+  .en-quote .q-lbl {
+    display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent-ink); margin-bottom: 6px;
+  }
+
+  .receipts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 2px; }
+  .receipts a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .02em; color: var(--accent-ink);
+    text-decoration: none; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    transition: border-color .16s, background .16s, transform .16s;
+  }
+  .receipts a::before { content: "↗"; opacity: .7; }
+  .receipts a:hover { border-color: var(--accent-wash-edge); background: var(--accent-wash); transform: translateY(-1px); }
+  .receipts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* podcast-specific */
+  .takeaway { display: flex; gap: 10px; margin: 4px 0 16px; font-size: 1.02rem; }
+  .takeaway .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-ink); white-space: nowrap; padding-top: 6px;
+  }
+  .takeaway .v { margin: 0; font-weight: 600; }
+
+  blockquote {
+    margin: 18px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent);
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 1.24rem; line-height: 1.42; color: var(--ink); text-wrap: pretty;
+  }
+  blockquote .src {
+    display: block; margin-top: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--ink-faint);
+  }
+
+  footer {
+    margin-top: 54px; padding-top: 20px; border-top: 3px solid var(--line-strong);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .05em; color: var(--ink-faint); line-height: 1.9;
+  }
+  footer a { color: var(--accent-ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .88em; background: var(--accent-wash); padding: 1px 5px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(10px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+</style>
+<!-- FB_RAIL_CSS -->
+
+<style>
+  /* left sidebar rail (index only) */
+  .rail {
+    position: fixed;
+    top: 34px;
+    left: max(20px, calc((100vw - 720px) / 2 - 232px));
+    width: 200px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    z-index: 10;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .rail-inner {
+    border-left: 2px solid var(--line-strong);
+    padding: 6px 0 6px 14px;
+  }
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .rail-lbl {
+    font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rail-lbl .rail-zh {
+    font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px;
+  }
+  .rail-count {
+    font-size: 10.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+  .rail .a-list { list-style: none; padding: 0; margin: 0; }
+  .rail .a-list li { margin: 0; }
+  .rail .a-list a {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 0; text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .16s, border-color .16s, padding-left .16s;
+  }
+  .rail .a-list a:hover {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-date {
+    font-size: 11.5px; letter-spacing: .06em; color: var(--ink);
+    font-variant-numeric: tabular-nums; font-weight: 600;
+  }
+  .rail .a-list .a-zh {
+    font-family: "Noto Serif SC", serif; font-size: 12px; color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+  .rail .a-list .a-current > a {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-current .a-date { color: var(--accent-ink); }
+  .rail .a-list a:hover .a-date,
+  .rail .a-list a:hover .a-zh { color: var(--accent-ink); }
+
+  /* rail scrollbar: subtle */
+  .rail::-webkit-scrollbar { width: 6px; }
+  .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .rail::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+  /* narrow viewport: rail becomes a top strip that scrolls horizontally */
+  @media (max-width: 1179px) {
+    .rail {
+      position: sticky; top: 0; left: 0; width: 100%; max-height: none;
+      background: var(--bg);
+      padding: 10px 20px 8px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .rail-inner {
+      border-left: 0; padding: 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .rail-head {
+      margin: 0; flex-shrink: 0; flex-direction: column;
+      align-items: flex-start; gap: 1px;
+    }
+    .rail .a-list {
+      display: flex; gap: 4px; flex-wrap: nowrap;
+    }
+    .rail .a-list li { flex-shrink: 0; }
+    .rail .a-list a {
+      flex-direction: row; align-items: baseline; gap: 6px;
+      padding: 6px 10px; border-bottom: 0;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); white-space: nowrap;
+    }
+    .rail .a-list a:hover { padding-left: 10px; }
+    .rail .a-list .a-current > a {
+      padding-left: 10px; background: var(--accent-wash);
+      border-color: var(--accent-wash-edge);
+    }
+    .rail .a-list .a-zh { font-size: 11px; }
+  }
+</style>
+
+<!-- FB_EXTRA --><style>
+  .masthead { margin-top: 8px; }
+  .dateline { font-size: 15px; letter-spacing: .02em; text-transform: none; gap: 8px 22px; }
+  .dateline b { font-size: 17px; color: var(--ink); }
+  .dateline .num { font-size: 17px; }
+  .lead .kicker { font-size: 13px; letter-spacing: .14em; }
+  .lead .lead-p { font-size: 17px; line-height: 1.75; margin: 0; color: var(--ink); text-wrap: pretty; }
+  .lead .lead-p .mark { background: linear-gradient(transparent 62%, var(--accent-wash) 62%); color: var(--accent-ink); font-weight: 600; }
+  .sec-head .lbl .zh-lbl { font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-transform: none; margin: 0; }
+  .sec-sum { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; padding: 14px 18px; margin: 14px 0 6px; font-size: 17px; }
+  .sec-sum p { margin: 0 0 6px; }
+  .sec-sum ol { margin: 4px 0 0; padding-left: 22px; }
+  .sec-sum .k { font-family: "Noto Serif SC", serif; font-size: 17px; font-weight: 700; color: var(--accent-ink); margin-right: 4px; }
+  .name .src { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .04em; color: var(--ink-faint); margin-left: 8px; white-space: nowrap; }
+  .time { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); margin: 4px 0 0; }
+  .receipts { justify-content: flex-end; }
+  .lst { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lst li { padding: 9px 0; border-top: 1px dashed var(--line); }
+  .lst li:first-child { border-top: 0; }
+  .lst .t { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .lst .t:hover { color: var(--accent-ink); }
+  .lst .m { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+  .grp { font-family: "Noto Serif SC", serif; font-size: 1.2rem; font-weight: 600; color: var(--accent-ink); letter-spacing: .04em; margin: 30px 0 0; padding-bottom: 4px; border-bottom: 1px solid var(--accent-wash-edge); }
+  .note { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-size: 12px; color: var(--ink-faint); margin: 14px 0 0; line-height: 1.7; }
+  .sec-head, .grp, .entry { scroll-margin-top: 24px; }
+  .toc { position: fixed; top: 34px; right: max(20px, calc((100vw - 720px) / 2 - 252px)); width: 220px; max-height: calc(100vh - 68px); overflow-y: auto; z-index: 10; font-family: "Noto Serif SC", serif; }
+  .toc-inner { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 14px; }
+  .toc-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--ink); margin-bottom: 10px; }
+  .toc-head .rail-zh { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc a { text-decoration: none; color: var(--ink-faint); display: block; }
+  .toc a:hover, .toc a.on { color: var(--accent-ink); }
+  .toc .t-sec { margin: 0 0 10px; }
+  .toc .t-sec > a { font-size: 14px; font-weight: 600; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .toc .t-sec > a .n { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); font-weight: 400; margin-left: 6px; }
+  .toc .t-grp > a { font-size: 12.5px; font-weight: 600; color: var(--accent-ink); padding: 6px 0 2px; }
+  .toc .t-it > a { font-size: 12px; line-height: 1.45; padding: 3px 0 3px 8px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .toc::-webkit-scrollbar { width: 6px; } .toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .toc-m { display: none; }
+  @media (max-width: 1179px) {
+    .toc { display: none; }
+    .toc-m { display: block; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 10px 14px; font-family: "Noto Serif SC", serif; }
+    .toc-m summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .toc-m ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .toc-m a { text-decoration: none; color: var(--ink-faint); display: block; padding: 3px 0; }
+    .toc-m .t-sec > a { color: var(--ink); font-weight: 600; } .toc-m .t-grp > a { color: var(--accent-ink); padding-left: 8px; }
+    .toc-m .t-it { display: none; }
+    .sec-head, .grp, .entry { scroll-margin-top: 72px; }
+  }
+</style><!-- /FB_EXTRA -->
+<!-- YOHAKU --><style>
+:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-soft:#23211d;--ink-faint:#8a8478;--line:transparent;--line-strong:transparent;--accent:#23211d;--accent-ink:#23211d;--accent-wash:transparent;--accent-wash-edge:transparent;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-faint:#8a8478}}
+html,body{background:#f4f1ea!important}
+body,body *{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif!important;border-color:transparent!important;box-shadow:none!important}
+body{color:#23211d!important;font-size:16px!important;line-height:1.85!important;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px!important}
+/* title: one quiet line */
+.masthead{border:0!important;padding:0!important;margin:56px 0 0!important}
+h1.title{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:30px!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.2!important}
+h1.title br{display:none}
+h1.title em{font-style:normal!important;color:#23211d!important;font-weight:600!important;margin-left:.25em;font-family:inherit!important}
+.dateline{font-size:13px!important;text-transform:none!important;letter-spacing:.02em!important;color:#8a8478!important;gap:4px 18px!important;padding-top:14px!important}
+.dateline b,.dateline .num{color:#8a8478!important;font-weight:400!important;font-size:13px!important}
+/* summary */
+.lead{background:none!important;border:0!important;padding:0!important;margin:72px 0 0!important}
+.kicker{display:none!important}
+.lead .lead-p,.lead p,.lead h2{font-size:19px!important;line-height:1.95!important;color:#23211d!important;font-weight:400!important}
+.lead .mark{background:none!important;color:#b03a2e!important;font-weight:500!important}
+.lead *{color:#23211d!important;opacity:1!important}.lead .mark{color:#b03a2e!important}
+/* sections */
+.sec-head{margin:120px 0 0!important;display:block!important}
+.sec-head .rule,.sec-head .count{display:none!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:34px!important;font-weight:600!important;letter-spacing:.12em!important;color:#23211d!important}
+.sec-sum{background:none!important;border:0!important;padding:0!important;margin:24px 0 64px!important;font-size:17px!important;color:#23211d!important}
+.sec-sum .k{display:none!important}
+.sec-sum ol{padding-left:1.2em!important}
+/* entries */
+.entry{padding:0 0 56px!important;border:0!important}
+.name{font-size:17px!important;font-weight:600!important;line-height:1.6!important}
+.name .src{font-size:13px!important;font-weight:400!important;color:#8a8478!important;margin-left:10px!important;letter-spacing:0!important}
+.time{font-size:12px!important;color:#a8a194!important;margin:2px 0 12px!important;font-variant-numeric:tabular-nums}
+.entry p{color:#33302a!important}
+.receipts{gap:14px!important;margin-top:8px!important}
+.receipts a{background:none!important;border:0!important;padding:0!important;color:#23211d!important;font-size:12px!important;text-decoration:none!important}
+.receipts a::before{content:""!important}
+/* rails: lighter, Chinese only */
+.rail-lbl,.toc-head{font-size:0!important}
+.rail-lbl .rail-zh,.toc-head .rail-zh{font-size:12px!important;color:#23211d!important;letter-spacing:.1em!important;font-weight:500!important}
+.rail-count{display:none!important}
+.rail,.toc{font-size:12px!important}
+.a-zh{display:none!important}
+.a-date{color:#8a8478!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em!important}
+.a-current .a-date{color:#23211d!important}
+.toc-inner{border:0!important;padding:0!important}
+.toc .t-sec>a{font-size:13px!important;font-weight:500!important;border:0!important;color:#23211d!important}
+.toc .t-sec>a .n{display:none!important}
+.toc .t-it>a{color:#8a8478!important;padding-left:0!important}
+.toc a.on{color:#23211d!important}
+a.kw,.zh a.kw{color:inherit!important;text-decoration:none!important;border:0!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35))!important;background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:0 95%!important}a.kw:hover{color:#23211d!important}
+.receipts a:not(:first-child){display:none!important}
+.receipts a:first-child{font-size:0!important}.receipts a:first-child::after{content:"原文";font-size:12px}
+.lead .mark,a.kw:hover{font-weight:600!important}.a-current .a-date{font-weight:600!important}
+.name{font-size:20px!important;font-weight:700!important;color:#1a1814!important;letter-spacing:.02em!important;line-height:1.5!important}
+.name .src{font-size:13px!important;font-weight:400!important}
+.entry p:not(.name):not(.time){font-size:15.5px!important;color:#4a463e!important;font-weight:400!important;line-height:2!important}
+.time{margin:4px 0 16px!important}
+.sec-sum,.sec-sum *{color:#33302a!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-size:38px!important;font-weight:700!important;color:#1a1814!important}
+h1.title{font-weight:700!important;color:#1a1814!important}
+.mark,.lead .mark{color:#b03a2e!important;background:none!important}
+</style><!-- /YOHAKU -->
+<!-- /FB_RAIL_CSS -->
+
+
+
+<aside class="rail" aria-label="往期归档">
+  <div class="rail-inner">
+    <div class="rail-head">
+      <span class="rail-lbl"><span class="rail-zh">往期</span>Archive</span>
+      <span class="rail-count">75 期</span>
+    </div>
+    <ul class="a-list">
+      <li class="a-current"><a href="digest-2026-12-19.html"><span class="a-date">2026-12-19</span><span class="a-zh">周六 · 2026年12月19日</span></a></li>
+      <li><a href="digest-2026-12-18.html"><span class="a-date">2026-12-18</span><span class="a-zh">周五 · 2026年12月18日</span></a></li>
+      <li><a href="digest-2026-12-17.html"><span class="a-date">2026-12-17</span><span class="a-zh">周四 · 2026年12月17日</span></a></li>
+      <li><a href="digest-2026-12-14.html"><span class="a-date">2026-12-14</span><span class="a-zh">周一 · 2026年12月14日</span></a></li>
+      <li><a href="digest-2026-12-13.html"><span class="a-date">2026-12-13</span><span class="a-zh">周日 · 2026年12月13日</span></a></li>
+      <li><a href="digest-2026-12-12.html"><span class="a-date">2026-12-12</span><span class="a-zh">周六 · 2026年12月12日</span></a></li>
+      <li><a href="digest-2026-12-11.html"><span class="a-date">2026-12-11</span><span class="a-zh">周五 · 2026年12月11日</span></a></li>
+      <li><a href="digest-2026-12-10.html"><span class="a-date">2026-12-10</span><span class="a-zh">周四 · 2026年12月10日</span></a></li>
+      <li><a href="digest-2026-12-08.html"><span class="a-date">2026-12-08</span><span class="a-zh">周二 · 2026年12月8日</span></a></li>
+      <li><a href="digest-2026-12-07.html"><span class="a-date">2026-12-07</span><span class="a-zh">周一 · 2026年12月7日</span></a></li>
+      <li><a href="digest-2026-12-06.html"><span class="a-date">2026-12-06</span><span class="a-zh">周日 · 2026年12月6日</span></a></li>
+      <li><a href="digest-2026-12-05.html"><span class="a-date">2026-12-05</span><span class="a-zh">周六 · 2026年12月5日</span></a></li>
+      <li><a href="digest-2026-12-04.html"><span class="a-date">2026-12-04</span><span class="a-zh">周五 · 2026年12月4日</span></a></li>
+      <li><a href="digest-2026-12-03.html"><span class="a-date">2026-12-03</span><span class="a-zh">周四 · 2026年12月3日</span></a></li>
+      <li><a href="digest-2026-12-02.html"><span class="a-date">2026-12-02</span><span class="a-zh">周三 · 2026年12月2日</span></a></li>
+      <li><a href="digest-2026-12-01.html"><span class="a-date">2026-12-01</span><span class="a-zh">周二 · 2026年12月1日</span></a></li>
+      <li><a href="digest-2026-11-30.html"><span class="a-date">2026-11-30</span><span class="a-zh">周一 · 2026年11月30日</span></a></li>
+      <li><a href="digest-2026-11-29.html"><span class="a-date">2026-11-29</span><span class="a-zh">周日 · 2026年11月29日</span></a></li>
+      <li><a href="digest-2026-11-28.html"><span class="a-date">2026-11-28</span><span class="a-zh">周六 · 2026年11月28日</span></a></li>
+      <li><a href="digest-2026-11-27.html"><span class="a-date">2026-11-27</span><span class="a-zh">周五 · 2026年11月27日</span></a></li>
+      <li><a href="digest-2026-11-26.html"><span class="a-date">2026-11-26</span><span class="a-zh">周四 · 2026年11月26日</span></a></li>
+      <li><a href="digest-2026-11-25.html"><span class="a-date">2026-11-25</span><span class="a-zh">周三 · 2026年11月25日</span></a></li>
+      <li><a href="digest-2026-11-24.html"><span class="a-date">2026-11-24</span><span class="a-zh">周二 · 2026年11月24日</span></a></li>
+      <li><a href="digest-2026-11-23.html"><span class="a-date">2026-11-23</span><span class="a-zh">周一 · 2026年11月23日</span></a></li>
+      <li><a href="digest-2026-11-22.html"><span class="a-date">2026-11-22</span><span class="a-zh">周日 · 2026年11月22日</span></a></li>
+      <li><a href="digest-2026-11-21.html"><span class="a-date">2026-11-21</span><span class="a-zh">周六 · 2026年11月21日</span></a></li>
+      <li><a href="digest-2026-11-20.html"><span class="a-date">2026-11-20</span><span class="a-zh">周五 · 2026年11月20日</span></a></li>
+      <li><a href="digest-2026-11-19.html"><span class="a-date">2026-11-19</span><span class="a-zh">周四 · 2026年11月19日</span></a></li>
+      <li><a href="digest-2026-11-18.html"><span class="a-date">2026-11-18</span><span class="a-zh">周三 · 2026年11月18日</span></a></li>
+      <li><a href="digest-2026-11-17.html"><span class="a-date">2026-11-17</span><span class="a-zh">周二 · 2026年11月17日</span></a></li>
+      <li><a href="digest-2026-11-16.html"><span class="a-date">2026-11-16</span><span class="a-zh">周一 · 2026年11月16日</span></a></li>
+      <li><a href="digest-2026-11-15.html"><span class="a-date">2026-11-15</span><span class="a-zh">周日 · 2026年11月15日</span></a></li>
+      <li><a href="digest-2026-11-14.html"><span class="a-date">2026-11-14</span><span class="a-zh">周六 · 2026年11月14日</span></a></li>
+      <li><a href="digest-2026-11-13.html"><span class="a-date">2026-11-13</span><span class="a-zh">周五 · 2026年11月13日</span></a></li>
+      <li><a href="digest-2026-11-12.html"><span class="a-date">2026-11-12</span><span class="a-zh">周四 · 2026年11月12日</span></a></li>
+      <li><a href="digest-2026-11-11.html"><span class="a-date">2026-11-11</span><span class="a-zh">周三 · 2026年11月11日</span></a></li>
+      <li><a href="digest-2026-11-10.html"><span class="a-date">2026-11-10</span><span class="a-zh">周二 · 2026年11月10日</span></a></li>
+      <li><a href="digest-2026-11-09.html"><span class="a-date">2026-11-09</span><span class="a-zh">周一 · 2026年11月9日</span></a></li>
+      <li><a href="digest-2026-11-08.html"><span class="a-date">2026-11-08</span><span class="a-zh">周日 · 2026年11月8日</span></a></li>
+      <li><a href="digest-2026-11-07.html"><span class="a-date">2026-11-07</span><span class="a-zh">周六 · 2026年11月7日</span></a></li>
+      <li><a href="digest-2026-11-06.html"><span class="a-date">2026-11-06</span><span class="a-zh">周五 · 2026年11月6日</span></a></li>
+      <li><a href="digest-2026-11-05.html"><span class="a-date">2026-11-05</span><span class="a-zh">周四 · 2026年11月5日</span></a></li>
+      <li><a href="digest-2026-11-04.html"><span class="a-date">2026-11-04</span><span class="a-zh">周三 · 2026年11月4日</span></a></li>
+      <li><a href="digest-2026-11-03.html"><span class="a-date">2026-11-03</span><span class="a-zh">周二 · 2026年11月3日</span></a></li>
+      <li><a href="digest-2026-11-02.html"><span class="a-date">2026-11-02</span><span class="a-zh">周一 · 2026年11月2日</span></a></li>
+      <li><a href="digest-2026-11-01.html"><span class="a-date">2026-11-01</span><span class="a-zh">周日 · 2026年11月1日</span></a></li>
+      <li><a href="digest-2026-10-31.html"><span class="a-date">2026-10-31</span><span class="a-zh">周六 · 2026年10月31日</span></a></li>
+      <li><a href="digest-2026-10-30.html"><span class="a-date">2026-10-30</span><span class="a-zh">周五 · 2026年10月30日</span></a></li>
+      <li><a href="digest-2026-10-29.html"><span class="a-date">2026-10-29</span><span class="a-zh">周四 · 2026年10月29日</span></a></li>
+      <li><a href="digest-2026-10-28.html"><span class="a-date">2026-10-28</span><span class="a-zh">周三 · 2026年10月28日</span></a></li>
+      <li><a href="digest-2026-10-27.html"><span class="a-date">2026-10-27</span><span class="a-zh">周二 · 2026年10月27日</span></a></li>
+      <li><a href="digest-2026-10-26.html"><span class="a-date">2026-10-26</span><span class="a-zh">周一 · 2026年10月26日</span></a></li>
+      <li><a href="digest-2026-10-25.html"><span class="a-date">2026-10-25</span><span class="a-zh">周日 · 2026年10月25日</span></a></li>
+      <li><a href="digest-2026-10-24.html"><span class="a-date">2026-10-24</span><span class="a-zh">周六 · 2026年10月24日</span></a></li>
+      <li><a href="digest-2026-10-23.html"><span class="a-date">2026-10-23</span><span class="a-zh">周五 · 2026年10月23日</span></a></li>
+      <li><a href="digest-2026-10-22.html"><span class="a-date">2026-10-22</span><span class="a-zh">周四 · 2026年10月22日</span></a></li>
+      <li><a href="digest-2026-10-21.html"><span class="a-date">2026-10-21</span><span class="a-zh">周三 · 2026年10月21日</span></a></li>
+      <li><a href="digest-2026-10-15.html"><span class="a-date">2026-10-15</span><span class="a-zh">周四 · 2026年10月15日</span></a></li>
+      <li><a href="digest-2026-10-14.html"><span class="a-date">2026-10-14</span><span class="a-zh">周三 · 2026年10月14日</span></a></li>
+      <li><a href="digest-2026-10-13.html"><span class="a-date">2026-10-13</span><span class="a-zh">周二 · 2026年10月13日</span></a></li>
+      <li><a href="digest-2026-10-12.html"><span class="a-date">2026-10-12</span><span class="a-zh">周一 · 2026年10月12日</span></a></li>
+      <li><a href="digest-2026-10-10.html"><span class="a-date">2026-10-10</span><span class="a-zh">周六 · 2026年10月10日</span></a></li>
+      <li><a href="digest-2026-09-19.html"><span class="a-date">2026-09-19</span><span class="a-zh">周六 · 2026年9月19日</span></a></li>
+      <li><a href="digest-2026-09-17.html"><span class="a-date">2026-09-17</span><span class="a-zh">周四 · 2026年9月17日</span></a></li>
+      <li><a href="digest-2026-09-15.html"><span class="a-date">2026-09-15</span><span class="a-zh">周二 · 2026年9月15日</span></a></li>
+      <li><a href="digest-2026-09-14.html"><span class="a-date">2026-09-14</span><span class="a-zh">周一 · 2026年9月14日</span></a></li>
+      <li><a href="digest-2026-09-13.html"><span class="a-date">2026-09-13</span><span class="a-zh">周日 · 2026年9月13日</span></a></li>
+      <li><a href="digest-2026-09-12.html"><span class="a-date">2026-09-12</span><span class="a-zh">周六 · 2026年9月12日</span></a></li>
+      <li><a href="digest-2026-09-10.html"><span class="a-date">2026-09-10</span><span class="a-zh">周四 · 2026年9月10日</span></a></li>
+      <li><a href="digest-2026-09-08.html"><span class="a-date">2026-09-08</span><span class="a-zh">周二 · 2026年9月8日</span></a></li>
+      <li><a href="digest-2026-09-07.html"><span class="a-date">2026-09-07</span><span class="a-zh">周一 · 2026年9月7日</span></a></li>
+      <li><a href="digest-2026-09-04.html"><span class="a-date">2026-09-04</span><span class="a-zh">周五 · 2026年9月4日</span></a></li>
+      <li><a href="digest-2026-08-20.html"><span class="a-date">2026-08-20</span><span class="a-zh">周四 · 2026年8月20日</span></a></li>
+      <li><a href="digest-2026-08-19.html"><span class="a-date">2026-08-19</span><span class="a-zh">周三 · 2026年8月19日</span></a></li>
+      <li><a href="digest-2026-08-18.html"><span class="a-date">2026-08-18</span><span class="a-zh">周二 · 2026年8月18日</span></a></li>
+    </ul>
+  </div>
+</aside>
+<script src="archive.js"></script>
+<nav class="toc" aria-label="本期目录"><div class="toc-inner"><div class="toc-head"><span class="rail-zh">本期目录</span>Contents</div><ul><li class="t-sec"><a href="#s-1">科技公司与技术博客<span class="n">17</span></a><ul><li class="t-it"><a href="#e-2">Introducing GPT-Live-1.2 with full-duplex video</a></li><li class="t-it"><a href="#e-3">How we built Intelligent UI in ChatGPT</a></li><li class="t-it"><a href="#e-4">From better models to faster inference with Etched</a></li><li class="t-it"><a href="#e-5">Staying in the loop: Measuring human oversight of agent-mediated AI research</a></li><li class="t-it"><a href="#e-6">Market beyond your means</a></li><li class="t-it"><a href="#e-7">Global post-election report</a></li><li class="t-it"><a href="#e-8">Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models</a></li><li class="t-grp"><a href="#g-9">HN 当天热帖 Top 10</a></li></ul></li><li class="t-sec"><a href="#s-10">新闻与投资<span class="n">14</span></a><ul><li class="t-it"><a href="#e-11">刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创</a></li><li class="t-it"><a href="#e-12">两个Meta华人大牛仿真RSI创业，一手机器人《献给爱丽丝》上万点赞</a></li><li class="t-it"><a href="#e-13">对话陈安妮：搞破产了都要做仿生Agent</a></li><li class="t-it"><a href="#e-14">谷歌Jeff Dean离职内幕曝光，谢尔盖·布林重新掌权</a></li><li class="t-it"><a href="#e-15">L3级硬件干成标配！智己最新旗舰31.98万起，智驾和Token终身免费</a></li><li class="t-it"><a href="#e-16">创造奇迹！腾势Z量产电车纽北圈速第一</a></li><li class="t-it"><a href="#e-17">3D 生成的下一步：从 Production-Ready 到 Agent-Ready</a></li><li class="t-it"><a href="#e-18">动画 SOTA、双榜登顶，可灵先交卷了</a></li><li class="t-it"><a href="#e-19">AA 双榜第一，成本降七成：PixVerse V7 摸到了视频工业化门槛</a></li><li class="t-it"><a href="#e-20">游戏党年货首选，这台 iQOO 小平板能玩 Steam 能揣兜</a></li><li class="t-it"><a href="#e-21">从一张设备订单开始，中联重科瞄准物理AI</a></li><li class="t-it"><a href="#e-22">火山引擎 FORCE 大会 GenMedia 论坛：AI 深入影视、广告与实体产业链路</a></li><li class="t-it"><a href="#e-23">人均恋爱难的时代，测测APP化身“AI电子军师”吸引千万年轻人</a></li><li class="t-it"><a href="#e-24">从三基色到多基色，海信将在 CES 全球首发多基色 RGB-Mini LED 技术</a></li></ul></li><li class="t-sec"><a href="#s-25">播客<span class="n">1</span></a><ul><li class="t-it"><a href="#e-26">The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain</a></li></ul></li><li class="t-sec"><a href="#s-27">X 动态<span class="n">24</span></a><ul><li class="t-grp"><a href="#g-28">个人名单</a></li><li class="t-it"><a href="#e-29">Elon Musk 公布 Grok 4.8 与循环架构 Grok 4.9 发布路线图</a></li><li class="t-it"><a href="#e-30">Tesla 圣诞更新上线 Winter Wonderland 模式与 Reality View 雪景渲染</a></li><li class="t-it"><a href="#e-31">Alexandr Wang 宣布 Muse Realtime Voice 上线 API 并拓展智能眼镜与外卖场景</a></li><li class="t-it"><a href="#e-32">Pieter Levels 谈 Google Gemini 挤压独立 SaaS 流量与内容变现转型</a></li><li class="t-it"><a href="#e-33">Paul Graham 评预测市场对 Epstein 档案与特朗普辞职的相关性定价</a></li><li class="t-grp"><a href="#g-34">官方账号</a></li><li class="t-it"><a href="#e-35">Claude 桌面端推出全局语音输入与快捷起草工具 Quick Write</a></li><li class="t-it"><a href="#e-36">Claude Platform 公测企业级零数据留存（ZDR）与前沿安全护栏</a></li><li class="t-it"><a href="#e-37">Anthropic 官宣 Claude Conjectures 与最高 1 亿美元生物学科研资助</a></li><li class="t-it"><a href="#e-38">Google DeepMind 开源生物医学多模态嵌入模型 EmbeddingGemma for Biomedicine</a></li><li class="t-it"><a href="#e-39">Google DeepMind 发布 2026 年终播客特辑回顾前沿议题</a></li><li class="t-it"><a href="#e-40">Google AI Studio 开放 Gemini API Managed Agents 托管 Linux 沙盒管理</a></li><li class="t-it"><a href="#e-41">Google Labs：Nano Banana 3 登陆 Pillowfort 并扩展至 63 国</a></li><li class="t-it"><a href="#e-42">Meta Model API 正式开放 Muse Realtime Voice</a></li><li class="t-it"><a href="#e-43">OpenAI 发布首份 Public Benefit Impact Report</a></li><li class="t-it"><a href="#e-44">ChatGPT Dots 登陆 Apple Watch 并支持 iPhone 原生应用联动</a></li><li class="t-it"><a href="#e-45">OpenAI Devs：Exa 插件将智能体网页搜索带入 ChatGPT 与 Codex</a></li><li class="t-it"><a href="#e-46">Grok Bot 本月新增 150+ 连接器，支持一键接入 Google Workspace / M365</a></li><li class="t-it"><a href="#e-47">Manus 推出统一 Creations 视图集中搜索与管理生成文件</a></li><li class="t-grp"><a href="#g-48">Follow Builders 精选</a></li><li class="t-it"><a href="#e-49">swyx 评 Thinky 交互模型 API 与 Devin Bots 评测体系</a></li><li class="t-it"><a href="#e-50">Guillermo Rauch：Vercel Workflows 支持捕获超长周期 Agent 运行序列</a></li><li class="t-it"><a href="#e-51">Amjad Masad 推荐假期前用 Replit 安全扫描 Agent 闭环巡检代码库</a></li><li class="t-it"><a href="#e-52">Dan Shipper：GPT-6.3 Astra Persistent 在文字编辑实测中领先</a></li><li class="t-it"><a href="#e-53">Garry Tan：比机器递归自我改进更重要的是人类如何借机自我提升</a></li><li class="t-it"><a href="#e-54">Zara Zhang 推出 Pomelo 帮用户在 AI 趋同浪潮中表达独特审美</a></li></ul></li></ul></div></nav>
+<div class="wrap">
+  <style>p.disclaimer{margin:24px 0 0;font-size:13px;line-height:1.7;letter-spacing:.04em;font-weight:400;color:#6f695e;background:none;border:0;padding:0}</style>
+  <p class="disclaimer">以下内容均为 Grok AI 生成，不代表个人政治立场。</p>
+  <header class="plate">
+    <style>.site-switch{display:flex;gap:28px;justify-content:flex-end;margin:0 0 28px}.site-switch a{font:500 13px/1 -apple-system,Helvetica,Arial,sans-serif!important;letter-spacing:.06em!important;text-decoration:none!important;padding:6px 0!important;color:#9a9a9a!important;border-bottom:1.5px solid transparent!important}.site-switch a.on{color:#111!important;border-bottom-color:#111!important}.site-switch a:hover{color:#111!important}</style><nav class="site-switch"><a href="../ai-builders-digest/" class="on">AI Digest</a><a href="../social-digest/">Social Digest</a><a href="../reading-digest/">Reading Digest</a><a href="../pm-digest/">PM Digest</a><a href="../fde-digest/">FDE Digest</a></nav>
+    <div class="masthead">
+      <h1 class="title">AI<br><em>Digest</em></h1>
+    </div>
+
+    <div class="dateline">
+      <span><b>周六 · 2026年12月19日</b></span>
+      <span>收录 2026年12月18日 内容</span>
+      <span><span class="num">31</span> 条网站资讯</span>
+      <span><span class="num">21</span> 个 X 账号有料</span>
+      <span><span class="num">1</span> 期播客</span>
+    </div>
+  </header>
+
+<section class="lead reveal">
+  <p class="kicker">Executive Summary</p>
+  <p class="lead-p">OpenAI 单日连发六篇更新，推出原生支持全双工实时视频交互的 <span class="mark">GPT-Live-1.2</span>、详解 ChatGPT 动态可视化界面 Intelligent UI 架构、展示模型在 28 小时内为 Etched 芯片自动生成并优化 Kimi-K3 推理内核达 97% 理论性能上限，并发布 AI 科研人类监督评测、ChatGPT for Marketing 插件及 2026 全球大选后报告；Meta 推出 300 亿参数本地多模态代理模型 <span class="mark">Muse Glimmer 1.5</span>，单张消费级 GPU 即可运行。Hacker News 当天头名为 Mistral 5 Nano and Flash（1642 分），悼念 Anna's Archive 与 1Password 自动填充泄露紧随其后。国内资讯聚焦模型评测、具身智能与 AI 视频工业化：量子位报道 MiniMax 联合 40 位顶尖金融专家推出 Finance Last Exam、前 Meta 华人团队 Persim Labs 凭机器人弹奏《致爱丽丝》结束隐身、快看创始人陈安妮押注仿生 Agent、FT 披露 Jeff Dean 离职与谢尔盖·布林重掌算力内幕，以及智己 LS9 2.0 与腾势 Z 纽北圈速；极客公园覆盖影眸 Hyper3D 迈向 Agent-Ready、可灵 Kling 4.5 Preview 与 PixVerse V7 视频工业化、中联重科物理 AI、火山引擎 GenMedia 论坛、测测 AI 社交及海信多基色 RGB-Mini LED。播客收录 Latent Space 专访 LangChain 团队探讨 Agent Engineering 现状；X 上 Elon Musk 剧透 <span class="mark">Grok 4.8 / 4.9</span> 发布节奏，Claude 桌面端推出全局语音输入 <span class="mark">Quick Write</span> 并开放企业级零数据留存（ZDR），Google 发布生物医学嵌入模型 EmbeddingGemma for Biomedicine 并在 AI Studio 开放 Managed Agents，ChatGPT Dots 登陆 Apple Watch，Grok Bot 新增 150+ 连接器。</p>
+</section>
+<details class="toc-m"><summary>本期目录</summary><ul><li class="t-sec"><a href="#s-1">科技公司与技术博客<span class="n">17</span></a><ul><li class="t-grp"><a href="#g-9">HN 当天热帖 Top 10</a></li></ul></li><li class="t-sec"><a href="#s-10">新闻与投资<span class="n">14</span></a><ul></ul></li><li class="t-sec"><a href="#s-25">播客<span class="n">1</span></a><ul></ul></li><li class="t-sec"><a href="#s-27">X 动态<span class="n">24</span></a><ul><li class="t-grp"><a href="#g-28">个人名单</a></li><li class="t-grp"><a href="#g-34">官方账号</a></li><li class="t-grp"><a href="#g-48">Follow Builders 精选</a></li></ul></li></ul></details>
+<div class="sec-head" id="s-1">
+  <span class="lbl"><span class="zh-lbl">科技公司与技术博客</span></span>
+  <span class="rule"></span><span class="count">17 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> OpenAI 一口气发布六篇技术与产品更新，涵盖全双工视频模型 GPT-Live-1.2、ChatGPT Intelligent UI 架构、Etched 芯片内核自动优化、AI 科研人类监督研究、ChatGPT for Marketing 及 2026 全球大选报告；Meta 推出可在单张消费级显卡本地运行的 30B 多模态 Agent 模型 Muse Glimmer 1.5；Hacker News 当天前十由 Mistral 5 Nano/Flash、Anna&#x27;s Archive 悼念文及多项安全漏洞讨论主导。</p><ol><li>OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 API 带来原生全双工实时视频交互能力</li><li>OpenAI 详解 ChatGPT Intelligent UI 系统，并与 Etched 合作展示模型 28 小时自动写出 97% 性能上限的芯片推理内核</li><li>OpenAI 发布 AI 科研人类监督评测报告，追踪 Codex 在实验设计中的自主决策与人类识别率</li><li>Meta 发布 30B 本地多模态模型 Muse Glimmer 1.5，在 Mac 或单张消费级 GPU 上实现领先的 Agent 与编程表现</li><li>HN 热帖：Mistral 5 Nano/Flash（1642 分）、Long Live Anna&#x27;s Archive（1090 分）与 1Password 自动填充泄露</li></ol></div>
+
+<article class="entry" id="e-2">
+  <div class="byline">
+    <p class="name">Introducing GPT-Live-1.2 with full-duplex video<span class="src">OpenAI</span></p>
+    <p class="time">12-18 16:00</p>
+  </div>
+  <p class="zh">OpenAI 发布新一代实时语音与视频交互模型 <a class="kw" href="https://openai.com/index/introducing-gpt-live-1-2">GPT-Live-1.2</a>，同步登陆 ChatGPT 与 OpenAI API。该模型原生支持<a class="kw" href="https://openai.com/index/introducing-gpt-live-1-2">全双工视频（full-duplex video）</a>，能够在观看用户实时共享画面的同时持续倾听与自然对话，适用于分步操作指导、主动纠错反馈以及实时文字翻译等场景。</p>
+  <div class="receipts"><a href="https://openai.com/index/introducing-gpt-live-1-2">原文</a></div>
+</article>
+
+<article class="entry" id="e-3">
+  <div class="byline">
+    <p class="name">How we built Intelligent UI in ChatGPT<span class="src">OpenAI</span></p>
+    <p class="time">12-18 16:00</p>
+  </div>
+  <p class="zh">OpenAI 工程团队撰文拆解 ChatGPT 的 <a class="kw" href="https://openai.com/index/how-we-built-intelligent-ui">Intelligent UI</a> 响应系统。文章介绍了团队如何通过全新的响应格式、服务端编译器、客户端运行时以及平台原生渲染器，让 ChatGPT 根据不同问题与任务自动构建最契合的可视化交互界面，而不局限于纯文本输出。</p>
+  <div class="receipts"><a href="https://openai.com/index/how-we-built-intelligent-ui">原文</a></div>
+</article>
+
+<article class="entry" id="e-4">
+  <div class="byline">
+    <p class="name">From better models to faster inference with Etched<span class="src">OpenAI</span></p>
+    <p class="time">12-18 08:00</p>
+  </div>
+  <p class="zh">OpenAI 联合芯片公司 <a class="kw" href="https://openai.com/index/faster-inference-with-etched">Etched</a> 展示前沿模型如何加速新硬件的底层推理软件开发。即便目标芯片架构完全未出现在模型训练数据中，OpenAI 模型在读取硬件文档后，仅用 28 小时便自动编写并优化出 <a class="kw" href="https://openai.com/index/faster-inference-with-etched">Kimi-K3 推理内核</a>，达到该硬件预估性能上限的 97%。</p>
+  <div class="receipts"><a href="https://openai.com/index/faster-inference-with-etched">原文</a></div>
+</article>
+
+<article class="entry" id="e-5">
+  <div class="byline">
+    <p class="name">Staying in the loop: Measuring human oversight of agent-mediated AI research<span class="src">OpenAI</span></p>
+    <p class="time">12-18 19:30</p>
+  </div>
+  <p class="zh">OpenAI 发布安全与对齐研究报告 <a class="kw" href="https://openai.com/index/human-oversight-of-ai-research">Staying in the loop</a>，量化评估人类在智能体介导的 AI 科研中的监督能力。团队系统追踪了 <a class="kw" href="https://openai.com/index/human-oversight-of-ai-research">Codex</a> 在设计实验过程中做出的关键决策，并测量人类研究员能够准确识别这些决策的频率，以防范模型能力扩展带来的失控风险。</p>
+  <div class="receipts"><a href="https://openai.com/index/human-oversight-of-ai-research">原文</a></div>
+</article>
+
+<article class="entry" id="e-6">
+  <div class="byline">
+    <p class="name">Market beyond your means<span class="src">OpenAI</span></p>
+    <p class="time">12-18 08:00</p>
+  </div>
+  <p class="zh">OpenAI 推出面向营销团队的 <a class="kw" href="https://openai.com/index/market-beyond-your-means">ChatGPT for Marketing</a> 及全新 Marketing 插件。该插件可将 ChatGPT 连接至企业现有营销工具，结合客户调研、品牌规范与历史投放数据，一站式生成活动简报、符合品牌调性的邮件、广告素材与视频内容。</p>
+  <div class="receipts"><a href="https://openai.com/index/market-beyond-your-means">原文</a></div>
+</article>
+
+<article class="entry" id="e-7">
+  <div class="byline">
+    <p class="name">Global post-election report<span class="src">OpenAI</span></p>
+    <p class="time">12-18 01:00</p>
+  </div>
+  <p class="zh">OpenAI 发布 2026 年 <a class="kw" href="https://openai.com/index/global-post-election-report">全球大选后报告</a>，回顾过去两年 ChatGPT 新增约 10 亿周活用户背景下，平台如何帮助选民获取可靠信息，并总结团队在遏制 AI 滥用、应对智能体工作流普及与保护选举系统方面的安全举措。</p>
+  <div class="receipts"><a href="https://openai.com/index/global-post-election-report">原文</a></div>
+</article>
+
+<article class="entry" id="e-8">
+  <div class="byline">
+    <p class="name">Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models<span class="src">Meta</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">Meta 推出 300 亿参数稠密多模态语言模型 <a class="kw" href="https://research.meta.ai/blog/muse-glimmer-1-5">Muse Glimmer 1.5</a>，沿用 Muse Glimmer 1.0 的高效架构，可在 Mac 或配备单张消费级 GPU 的 PC 上完全本地离线运行。官方称其在<a class="kw" href="https://research.meta.ai/blog/muse-glimmer-1-5">本地 Agent 与编程能力</a>上实现大幅跃升，能以更少的工具调用完成高效推理，性能比肩此前需数千亿参数模型才能达到的水准。</p>
+  <div class="receipts"><a href="https://research.meta.ai/blog/muse-glimmer-1-5">原文</a></div>
+</article>
+
+<p class="grp" id="g-9">HN 当天热帖 Top 10</p>
+<ul class="lst">
+    <li><a class="t" href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano and Flash</a><span class="m">12-18 02:33 · 1642 分 · 387 评论</span></li>
+    <li><a class="t" href="https://murugappan.com/long-live-annas-archive/">Long Live Anna&#x27;s Archive</a><span class="m">12-18 21:33 · 1090 分 · 294 评论</span></li>
+    <li><a class="t" href="https://meet.hn">The Hacker News community in your city</a><span class="m">12-18 12:55 · 818 分 · 274 评论</span></li>
+    <li><a class="t" href="https://enshittification.peng.ly/">Everything Is Shit Now</a><span class="m">12-18 20:24 · 795 分 · 469 评论</span></li>
+    <li><a class="t" href="https://www.anthropic.com/conjectures">Claude Conjectures</a><span class="m">12-18 01:05 · 663 分 · 399 评论</span></li>
+    <li><a class="t" href="https://github.com/jonathanmuller/NoModem">NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card</a><span class="m">12-18 13:40 · 655 分 · 176 评论</span></li>
+    <li><a class="t" href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password autofill leaked name, email and partial card numbers</a><span class="m">12-18 01:43 · 567 分 · 277 评论</span></li>
+    <li><a class="t" href="https://blog.magnolia-ca.eu/hello/">Magnolia, a free post-quantum CA operated in Europe</a><span class="m">12-18 04:30 · 525 分 · 76 评论</span></li>
+    <li><a class="t" href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak authentication bypass/account takeover vulnerability</a><span class="m">12-18 04:44 · 466 分 · 146 评论</span></li>
+    <li><a class="t" href="https://canarics.com/blog/google-suspended-our-gcp-project">Google suspended our whole GCP project on a suspected Gemini terms violation</a><span class="m">12-18 00:45 · 454 分 · 198 评论</span></li>
+</ul>
+
+<p class="note">说明：OpenAI RSS 窗口内 6 篇、Meta research.meta.ai 窗口内 1 篇（Dec 18），均已完整收入。Anthropic 新闻页最新为 Dec 17（Claude Conjectures，上期已录），DeepMind RSS 最新为 Dec 17，美团技术团队 RSS 无条目，窗口内均无新增。HN Top 10 按北京时间 12 月 18 日发布帖子的分数排序。</p>
+<div class="sec-head" id="s-10">
+  <span class="lbl"><span class="zh-lbl">新闻与投资</span></span>
+  <span class="rule"></span><span class="count">14 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 国内科技媒体聚焦基准评测、具身智能与 AI 视频/3D 工业化：量子位报道 MiniMax 联合约 40 位资深金融专家推出 Finance Last Exam v1.0、全华人团队 Persim Labs 凭借机器人弹奏《致爱丽丝》结束隐身、快看创始人陈安妮全力押注仿生 Agent「Livo」、FT 披露 Jeff Dean 离职与谢尔盖·布林重掌算力内幕，以及智己 LS9 2.0 与腾势 Z 纽北圈速；极客公园覆盖影眸 Hyper3D、可灵 Kling 4.5 Preview、PixVerse V7、中联重科物理 AI、火山引擎 GenMedia 论坛、测测 AI 社交与海信 CES 多基色 RGB-Mini LED。</p><ol><li>MiniMax 联合约 40 位黑石、TPG、贝恩等机构专家发布金融评测基准 Finance Last Exam v1.0</li><li>前 Meta 华人团队 Persim Labs 结束隐身，展示机器人经人类视频学习自主一倍速弹奏《致爱丽丝》</li><li>《金融时报》披露谷歌首席科学家 Jeff Dean 离职内幕：谢尔盖·布林回归掌权与算力争夺</li><li>AI 视频与 3D 迈入工业化：可灵 Kling 4.5 Preview 拉长至 45 秒，PixVerse V7 成本降七成，影眸 Hyper3D 探索 Agent-Ready</li><li>中联重科以工程机械切入物理 AI 开放平台；火山引擎 FORCE 大会展示 GenMedia 多模态矩阵落地影视与实体产业</li></ol></div>
+
+<article class="entry" id="e-11">
+  <div class="byline">
+    <p class="name">刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创<span class="src">量子位</span></p>
+    <p class="time">12-18 21:33</p>
+  </div>
+  <p class="zh">MiniMax 正式发布金融领域大模型评测基准 <a class="kw" href="https://www.qbitai.com/2026/12/517972.html">Finance Last Exam（FLE）v1.0</a>，定位为金融界的「人类最后的考试」。该基准由约 40 位现任或曾任职于黑石、TPG、贝恩资本等顶尖机构的资深金融从业者而非算法研究员共创出题，旨在以真实金融专业门槛检验大模型的行业落地能力。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517972.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-12">
+  <div class="byline">
+    <p class="name">两个Meta华人大牛仿真RSI创业，一手机器人《献给爱丽丝》上万点赞<span class="src">量子位</span></p>
+    <p class="time">12-18 17:38</p>
+  </div>
+  <p class="zh">由前 Meta 华人研究者创立的机器人创业公司 <a class="kw" href="https://www.qbitai.com/2026/12/517873.html">Persim Labs</a> 宣布结束隐身并公开首支演示视频。团队展示的灵巧手机器人通过学习人类视频，能够完全自主、一倍速流畅弹奏钢琴曲<a class="kw" href="https://www.qbitai.com/2026/12/517873.html">《致爱丽丝》</a>，左右手协调度引发社区广泛关注，视频点赞破万。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517873.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-13">
+  <div class="byline">
+    <p class="name">对话陈安妮：搞破产了都要做仿生Agent<span class="src">量子位</span></p>
+    <p class="time">12-18 17:38</p>
+  </div>
+  <p class="zh">量子位专访快看漫画创始人<a class="kw" href="https://www.qbitai.com/2026/12/517876.html">陈安妮</a>，探讨其今年 9 月启动内测的 AI 原生产品 <a class="kw" href="https://www.qbitai.com/2026/12/517876.html">Livo</a>。陈安妮表示团队正全力投入「仿生大脑」与仿生 Agent 方向，将以破坏式创新的决心推动这家运营 12 年的内容公司向 AI 原生形态转型。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517876.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-14">
+  <div class="byline">
+    <p class="name">谷歌Jeff Dean离职内幕曝光，谢尔盖·布林重新掌权<span class="src">量子位</span></p>
+    <p class="time">12-18 17:32</p>
+  </div>
+  <p class="zh">量子位编译《金融时报》报道称，效力谷歌 27 年的首席科学家 <a class="kw" href="https://www.qbitai.com/2026/12/517864.html">Jeff Dean</a> 离职背后，核心矛盾指向算力资源分配以及谷歌联合创始人<a class="kw" href="https://www.qbitai.com/2026/12/517864.html">谢尔盖·布林（Sergey Brin）</a>重返一线并重新掌握核心话语权。报道称 Jeff Dean 在离开前甚至未能保住手头项目的算力配额。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517864.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-15">
+  <div class="byline">
+    <p class="name">L3级硬件干成标配！智己最新旗舰31.98万起，智驾和Token终身免费<span class="src">量子位</span></p>
+    <p class="time">12-18 08:55</p>
+  </div>
+  <p class="zh">智己汽车发布旗舰车型 <a class="kw" href="https://www.qbitai.com/2026/12/517852.html">智己 LS9 2.0</a>，起售价 31.98 万元并宣布智驾与车端 Token 终身免费。新车全系标配全线控灵蜥底盘、双向 24 度后轮转向、英伟达 Thor 芯片、高通骁龙 8797 芯片，以及车顶 520 线激光雷达与两侧固态激光雷达，将 L3 级智驾硬件推向标配。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517852.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-16">
+  <div class="byline">
+    <p class="name">创造奇迹！腾势Z量产电车纽北圈速第一<span class="src">量子位</span></p>
+    <p class="time">12-18 22:40</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://www.qbitai.com/2026/12/517984.html">腾势 Z Racing 赛道版</a>以量产交付规格完成德国纽博格林北环赛道完整圈速挑战，创下 6 分 50 秒 964 的官方认证成绩，正式登顶纽北量产电动车圈速榜首，打破海外传统超跑品牌在该榜单的长期主导。</p>
+  <div class="receipts"><a href="https://www.qbitai.com/2026/12/517984.html">原文</a></div>
+</article>
+
+<article class="entry" id="e-17">
+  <div class="byline">
+    <p class="name">3D 生成的下一步：从 Production-Ready 到 Agent-Ready<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园专访原生 3D 生成代表企业<a class="kw" href="https://www.geekpark.net/news/375636">影眸 Hyper3D</a> 创始人兼 CEO 吴迪。文章回顾团队凭 CLAY 与 CAST 连续斩获 SIGGRAPH 论文荣誉的路径，并指出当大模型能编排整款游戏时，3D 生成的价值不仅在于接进真实工作流的 Production-Ready（可局部修改、拆件、绑定、减面），更在于迈向面向智能体调用的 <a class="kw" href="https://www.geekpark.net/news/375636">Agent-Ready</a>。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375636">原文</a></div>
+</article>
+
+<article class="entry" id="e-18">
+  <div class="byline">
+    <p class="name">动画 SOTA、双榜登顶，可灵先交卷了<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园评析 AI 视频年终竞争格局，指出行业正从「能不能生成」转向讲究镜头调度与连续叙事的「导演思维」。文章重点拆解快手可灵 12 月 14 日上线的 <a class="kw" href="https://www.geekpark.net/news/375623">Kling 4.5 Preview</a>，其将单次生成时长拉长至 45 秒、提示词容量扩充至 16000 tokens，在动画生成与双榜评测中率先交卷。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375623">原文</a></div>
+</article>
+
+<article class="entry" id="e-19">
+  <div class="byline">
+    <p class="name">AA 双榜第一，成本降七成：PixVerse V7 摸到了视频工业化门槛<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园分析微短剧与 AI 短剧供给井喷、回本率跌至 1.8% 的行业洗牌背景，解读爱诗科技旗下 <a class="kw" href="https://www.geekpark.net/news/375616">PixVerse V7</a> 如何在登顶 Artificial Analysis 双榜的同时将生成成本压降七成，试图打破视频模型「高级、稳定、便宜」的不可能三角，迈向工业化生产门槛。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375616">原文</a></div>
+</article>
+
+<article class="entry" id="e-20">
+  <div class="byline">
+    <p class="name">游戏党年货首选，这台 iQOO 小平板能玩 Steam 能揣兜<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园评测 8.8 英寸游戏小平板 <a class="kw" href="https://www.geekpark.net/news/375652">iQOO Pad Pro 8.8"</a>。该机采用全金属一体机身并加入 RGB 灯效与风冷散热，主打轻薄便携与高规格性能配置，甚至支持直接游玩 Steam 游戏，定位介于游戏手机与掌机之间的便携娱乐设备。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375652">原文</a></div>
+</article>
+
+<article class="entry" id="e-21">
+  <div class="byline">
+    <p class="name">从一张设备订单开始，中联重科瞄准物理AI<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园走访<a class="kw" href="https://www.geekpark.net/news/375655">中联重科</a>旗下工业互联网公司中科云谷，观察年营收超 500 亿元的工程机械巨头如何切入<a class="kw" href="https://www.geekpark.net/news/375655">物理 AI</a>。中联重科已展示可理解自然语言并自主挖沟、修坡的 AI 挖掘机器人，并计划向外部开发者统一开放挖掘机、装载机、推土机与农机的基础能力，探索装备机器人化平台生态。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375655">原文</a></div>
+</article>
+
+<article class="entry" id="e-22">
+  <div class="byline">
+    <p class="name">火山引擎 FORCE 大会 GenMedia 论坛：AI 深入影视、广告与实体产业链路<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">2026 <a class="kw" href="https://www.geekpark.net/news/375627">火山引擎 FORCE 原动力大会</a> GenMedia 主论坛在上海举行。火山引擎智能算法负责人吴迪介绍了 <a class="kw" href="https://www.geekpark.net/news/375627">GenMedia 多模态模型矩阵</a>在声音、图像、3D、视频（Seedance）与可交互世界上的进展，多家影视、广告及游戏创作者分享了 AI 深入真实制作链路与版权保障的落地案例。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375627">原文</a></div>
+</article>
+
+<article class="entry" id="e-23">
+  <div class="byline">
+    <p class="name">人均恋爱难的时代，测测APP化身“AI电子军师”吸引千万年轻人<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">极客公园观察情感陪伴平台 <a class="kw" href="https://www.geekpark.net/news/375622">测测 App</a> 的 AI 社交转型路径。不同于单纯强调人机情感羁绊的 AI 伴侣产品，测测通过 AI 问答、破冰玩法、AI 分身卡及线下社交局，主打帮年轻人解决真实人际交往中的「接下来该怎么做」，成为高频使用的「AI 电子军师」。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375622">原文</a></div>
+</article>
+
+<article class="entry" id="e-24">
+  <div class="byline">
+    <p class="name">从三基色到多基色，海信将在 CES 全球首发多基色 RGB-Mini LED 技术<span class="src">极客公园</span></p>
+    <p class="time">12-18</p>
+  </div>
+  <p class="zh">据业内消息，<a class="kw" href="https://www.geekpark.net/news/375621">海信</a>将于美国太平洋时间 2027 年 1 月 5 日在 CES 2027 召开技术发布会，全球首发<a class="kw" href="https://www.geekpark.net/news/375621">多基色 RGB-Mini LED</a> 显示技术，在高端液晶电视卷尺寸、亮度与背光分区之外，进一步突破色彩真实感瓶颈。</p>
+  <div class="receipts"><a href="https://www.geekpark.net/news/375621">原文</a></div>
+</article>
+
+<p class="note">说明：量子位资讯栏窗口内 6 篇、极客公园 col304 全量 4 篇及 col2 筛选 AI/互联网/硬件/机器人 4 篇（col306/307/308/347 无窗口内新稿）均已收入。虎嗅 RSS 仅返回 12 月 19 日条目，窗口内无稿；机器之心行业页为前端动态渲染，经检索未见确认 12 月 18 日新稿；晚点 LatePost 官网及公开替代渠道无 12 月 18 日新稿；a16z news-content 与 YC 博客 RSS 最新稿均为 12 月 17 日（上期已录），窗口内均无新增。</p>
+<div class="sec-head" id="s-25">
+  <span class="lbl"><span class="zh-lbl">播客</span></span>
+  <span class="rule"></span><span class="count">1 期</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> follow-builders 播客源有一期新更新：Latent Space 年度专访 LangChain CEO Harrison Chase 与 COO Julia Schottenstein，围绕「Agent Engineering 现状」复盘团队自建并运行各类生产级智能体的实战经验与评测难题。</p><ol><li>Latent Space：专访 LangChain 团队 Harrison Chase 与 Julia Schottenstein，探讨生产级 Agent 工程现状、目标对齐与结果评估</li></ol></div>
+
+<article class="entry" id="e-26">
+  <div class="byline">
+    <p class="name">The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain<span class="src">Latent Space</span></p>
+    <p class="time">12-17 22:07</p>
+  </div>
+  <p class="zh">Latent Space 年度专访 <a class="kw" href="https://www.youtube.com/@LatentSpacePod">LangChain</a> CEO Harrison Chase 与 COO Julia Schottenstein，深入讨论 <a class="kw" href="https://www.youtube.com/@LatentSpacePod">Agent Engineering</a> 的最新实践。节目从经典的思想实验切入——「如果让 Agent 消除代码库里所有 Bug，它可能会直接删库」——延伸至真实生产中更隐蔽的评估难题：当写作 Agent 交出看似完备的草稿、工具调用轨迹全透明时，如何判断内容最终是否真正被采纳发布。</p>
+  <p class="zh">两位嘉宾结合 LangChain 内部运行多套自研 Agent 的一线经验，拆解了组织究竟需要多少个 Agent、Raven-1 与 Robin 等实际工作流架构，以及当前 Agent 工程领域最核心的开放性争论。</p>
+  <div class="receipts"><a href="https://www.youtube.com/@LatentSpacePod">频道</a></div>
+</article>
+
+<div class="sec-head" id="s-27">
+  <span class="lbl"><span class="zh-lbl">X 动态</span></span>
+  <span class="rule"></span><span class="count">24 条</span>
+</div>
+<div class="sec-sum"><p><span class="k">本章小结</span> 官方与个人账号均迎来密集更新：Elon Musk 披露 Grok 1.7T（下周发布为 Grok 4.8）与循环架构 Grok 1.8T（3-4 周后发布为 Grok 4.9）时间表；Claude 桌面端上线全局语音输入 Quick Write，Claude Platform 公测企业级零数据留存（ZDR）；Google DeepMind 与 Google Devs 联合开源生物医学多模态嵌入模型 EmbeddingGemma for Biomedicine，Google AI Studio 接入 Gemini API Managed Agents；Meta 将 Muse Realtime Voice 开放至 API，Alexandr Wang 同步展示 Muse 登陆智能眼镜与 Uber Eats；ChatGPT Dots 登陆 Apple Watch，Grok Bot 本月新增 150+ 连接器。</p><ol><li>Elon Musk：Grok 1.7T 正处于 RL 阶段下周以 Grok 4.8 发布，循环架构 Grok 1.8T 预计 3-4 周后以 Grok 4.9 发布</li><li>Claude 桌面端推出全局语音输入与快捷起草工具 Quick Write（全方案公测），企业平台公测零数据留存（ZDR）</li><li>Google DeepMind 发布基于 Gemma 4 的开源生物医学嵌入模型 EmbeddingGemma for Biomedicine，AI Studio 开放 Managed Agents</li><li>Meta 将语音到语音模型 Muse Realtime Voice 开放至 Meta Model API，Muse 同步登陆智能眼镜并支持 Uber Eats</li><li>ChatGPT Dots 登陆 Apple Watch 并联动 iPhone 原生应用；Grok Bot 新增 150+ 连接器支持一键接入 Google Workspace / M365</li></ol></div>
+
+<p class="grp" id="g-28">个人名单</p>
+<article class="entry" id="e-29">
+  <div class="byline">
+    <p class="name">Elon Musk 公布 Grok 4.8 与循环架构 Grok 4.9 发布路线图<span class="src">@elonmusk</span></p>
+    <p class="time">12-18 09:57</p>
+  </div>
+  <p class="zh">Elon Musk 披露 <a class="kw" href="https://x.com/elonmusk/status/2133743338071212488">Grok 1.7T</a> 目前正处于强化学习（RL）阶段，将于下周以 <a class="kw" href="https://x.com/elonmusk/status/2133743338071212488">Grok 4.8</a> 发布，较 Grok 4.7 有大幅提升但尚未达到领先水准；采用循环架构（looped）并大幅改进数据的 Grok 1.8T 将于下周完成训练、转入 RL，并在约 3-4 周后以 Grok 4.9 发布。</p>
+  <div class="receipts"><a href="https://x.com/elonmusk/status/2133743338071212488">原帖</a></div>
+</article>
+
+<article class="entry" id="e-30">
+  <div class="byline">
+    <p class="name">Tesla 圣诞更新上线 Winter Wonderland 模式与 Reality View 雪景渲染<span class="src">@elonmusk</span></p>
+    <p class="time">12-18 14:00</p>
+  </div>
+  <p class="zh">Elon Musk 展示 Tesla 圣诞版本更新中的 <a class="kw" href="https://x.com/elonmusk/status/2133804453341868472">Winter Wonderland 模式</a>，并称 Tesla Reality View 可将任意真实场景实时转化为冬日雪景；同日他还转发了佛州新发射台上的 Starship Super Heavy 画面，并透露 SpaceX 股票将于圣诞前数日完成分发。</p>
+  <div class="receipts"><a href="https://x.com/elonmusk/status/2133804453341868472">原帖</a></div>
+</article>
+
+<article class="entry" id="e-31">
+  <div class="byline">
+    <p class="name">Alexandr Wang 宣布 Muse Realtime Voice 上线 API 并拓展智能眼镜与外卖场景<span class="src">@alexandr_wang</span></p>
+    <p class="time">12-18 02:05</p>
+  </div>
+  <p class="zh">Alexandr Wang 宣布将驱动 Muse 语音体验的 <a class="kw" href="https://x.com/alexandr_wang/status/2133624759003001014">Muse Realtime Voice</a> 开放至 API，该对话式语音模型位于帕累托前沿，可将复杂请求委派给推理与 Agent 文本后端。同日他还宣布 Muse 开始向智能眼镜推送、接入 Uber Eats 点餐，并支持在 Muse Code 中直接调用 Muse Video 2。</p>
+  <div class="receipts"><a href="https://x.com/alexandr_wang/status/2133624759003001014">原帖</a></div>
+</article>
+
+<article class="entry" id="e-32">
+  <div class="byline">
+    <p class="name">Pieter Levels 谈 Google Gemini 挤压独立 SaaS 流量与内容变现转型<span class="src">@levelsio</span></p>
+    <p class="time">12-18 21:15</p>
+  </div>
+  <p class="zh">Pieter Levels 认为近期独立 <a class="kw" href="https://x.com/levelsio/status/2133913942204219679">SaaS 收入下滑</a>与 Google 算法更新高度吻合——搜索结果更倾向直接给出 Gemini AI 答案甚至直接代劳任务，从而截流原本流向独立应用与网站的流量。同日他也分享自己转向内容与分发已初见成效，正考虑通过 YouTube 视频赞助而非 X 软广实现变现。</p>
+  <div class="receipts"><a href="https://x.com/levelsio/status/2133913942204219679">原帖</a></div>
+</article>
+
+<article class="entry" id="e-33">
+  <div class="byline">
+    <p class="name">Paul Graham 评预测市场对 Epstein 档案与特朗普辞职的相关性定价<span class="src">@paulg</span></p>
+    <p class="time">12-18 20:30</p>
+  </div>
+  <p class="zh">Paul Graham 转发<a class="kw" href="https://x.com/paulg/status/2133902735737004424">预测市场</a>图表并调侃称，市场似乎认为 Epstein 档案公开与特朗普辞职之间存在相关性，反问两者究竟如何关联。</p>
+  <div class="receipts"><a href="https://x.com/paulg/status/2133902735737004424">原帖</a></div>
+</article>
+
+<p class="grp" id="g-34">官方账号</p>
+<article class="entry" id="e-35">
+  <div class="byline">
+    <p class="name">Claude 桌面端推出全局语音输入与快捷起草工具 Quick Write<span class="src">@claudeai</span></p>
+    <p class="time">12-18 02:03</p>
+  </div>
+  <p class="zh">Anthropic 为 Claude 桌面应用推出 <a class="kw" href="https://x.com/claudeai/status/2133624240683589660">Quick Write</a> 公测版：用户在电脑上几乎任意应用中按住快捷键即可用语音替代打字，或直接让 Claude 代为起草回复，向 Free、Pro、Max 与 Ultra 全方案用户开放。同日 Claude 也扩展至 60 种语言听写、50 种语音模式并公测手机端实时口译。</p>
+  <div class="receipts"><a href="https://x.com/claudeai/status/2133624240683589660">原帖</a></div>
+</article>
+
+<article class="entry" id="e-36">
+  <div class="byline">
+    <p class="name">Claude Platform 公测企业级零数据留存（ZDR）与前沿安全护栏<span class="src">@claudeai</span></p>
+    <p class="time">12-18 03:07</p>
+  </div>
+  <p class="zh">基于 <a class="kw" href="https://x.com/claudeai/status/2133640163351777650">Claude Platform</a> 构建产品的企业现可向符合条件的客户提供<a class="kw" href="https://x.com/claudeai/status/2133640163351777650">零数据留存（ZDR）</a>与 Enterprise Frontier Safeguards 能力，即日起进入公测。同日 @claudeai 还分享了艺术家 Boris Acket 用 Claude Code 编写 3D 织物模拟用于艺术装置 EINDER 的案例。</p>
+  <div class="receipts"><a href="https://x.com/claudeai/status/2133640163351777650">原帖</a></div>
+</article>
+
+<article class="entry" id="e-37">
+  <div class="byline">
+    <p class="name">Anthropic 官宣 Claude Conjectures 与最高 1 亿美元生物学科研资助<span class="src">@AnthropicAI</span></p>
+    <p class="time">12-18 01:21</p>
+  </div>
+  <p class="zh">Anthropic 在 X 官宣与 Claude 协作产出数万条分子生物学候选发现，现首批公开数百条 <a class="kw" href="https://x.com/AnthropicAI/status/2133613460378243115">Claude Conjectures</a>，并设立最高 1 亿美元资助基金支持科学家开展实验验证。</p>
+  <div class="receipts"><a href="https://x.com/AnthropicAI/status/2133613460378243115">原帖</a></div>
+</article>
+
+<article class="entry" id="e-38">
+  <div class="byline">
+    <p class="name">Google DeepMind 开源生物医学多模态嵌入模型 EmbeddingGemma for Biomedicine<span class="src">@GoogleDeepMind</span></p>
+    <p class="time">12-18 01:00</p>
+  </div>
+  <p class="zh">Google DeepMind 与 @googledevs 联合发布基于 Gemma 4 的开源轻量多模态嵌入模型 <a class="kw" href="https://x.com/GoogleDeepMind/status/2133608262620561906">EmbeddingGemma for Biomedicine</a>，可将医学影像、临床病历文本与单细胞数据映射至同一向量空间，支持在医院本地服务器或笔记本上离线检索胸片、病历与指南，兼顾隐私安全与临床全貌。</p>
+  <div class="receipts"><a href="https://x.com/GoogleDeepMind/status/2133608262620561906">原帖</a></div>
+</article>
+
+<article class="entry" id="e-39">
+  <div class="byline">
+    <p class="name">Google DeepMind 发布 2026 年终播客特辑回顾前沿议题<span class="src">@GoogleDeepMind</span></p>
+    <p class="time">12-18 05:00</p>
+  </div>
+  <p class="zh">Google DeepMind 推出 <a class="kw" href="https://x.com/GoogleDeepMind/status/2133668566084002058">2026 年终特别播客</a>，由 Hannah Fry 重访多位研究员探讨年度核心命题，涵盖递归自我改进、多智能体与 AGI 经济学、可解释性、SynthID 水印、WeatherNext 气象预测以及 AlphaGenome 2 细胞建模。</p>
+  <div class="receipts"><a href="https://x.com/GoogleDeepMind/status/2133668566084002058">原帖</a></div>
+</article>
+
+<article class="entry" id="e-40">
+  <div class="byline">
+    <p class="name">Google AI Studio 开放 Gemini API Managed Agents 托管 Linux 沙盒管理<span class="src">@GoogleAIStudio</span></p>
+    <p class="time">12-18 05:17</p>
+  </div>
+  <p class="zh">Google AI Studio 宣布全面支持管理和观测 Gemini API 的 <a class="kw" href="https://x.com/GoogleAIStudio/status/2133673008145498177">Managed Agents</a>：开发者仅需一次 API 调用即可拉起托管 Linux 沙盒，让智能体自主编写与执行代码、管理文件、联网搜索，并创建触发器按计划运行。</p>
+  <div class="receipts"><a href="https://x.com/GoogleAIStudio/status/2133673008145498177">原帖</a></div>
+</article>
+
+<article class="entry" id="e-41">
+  <div class="byline">
+    <p class="name">Google Labs：Nano Banana 3 登陆 Pillowfort 并扩展至 63 国<span class="src">@GoogleLabs</span></p>
+    <p class="time">12-18 05:04</p>
+  </div>
+  <p class="zh">Google Labs 宣布游戏创作平台 <a class="kw" href="https://x.com/GoogleLabs/status/2133669705932325112">Pillowfort</a> 正式扩展上线至 63 个国家，并同步接入 <a class="kw" href="https://x.com/GoogleLabs/status/2133613101031550990">Nano Banana 3</a>，带来全方位的游戏画面与生成质量提升。</p>
+  <div class="receipts"><a href="https://x.com/GoogleLabs/status/2133669705932325112">原帖</a></div>
+</article>
+
+<article class="entry" id="e-42">
+  <div class="byline">
+    <p class="name">Meta Model API 正式开放 Muse Realtime Voice<span class="src">@AIatMeta</span></p>
+    <p class="time">12-18 02:11</p>
+  </div>
+  <p class="zh">AI at Meta 宣布驱动 Muse 语音的端到端语音系统 <a class="kw" href="https://x.com/AIatMeta/status/2133626130967965841">Muse Realtime Voice</a> 正式通过 Meta Model API 向开发者开放。系统将实时语音模型与推理/Agent 文本后端解耦，遇复杂工具调用时后台委派执行并保持前台自然对话，官方称在代理型语音任务上以更低成本达到顶尖表现。</p>
+  <div class="receipts"><a href="https://x.com/AIatMeta/status/2133626130967965841">原帖</a></div>
+</article>
+
+<article class="entry" id="e-43">
+  <div class="byline">
+    <p class="name">OpenAI 发布首份 Public Benefit Impact Report<span class="src">@OpenAI</span></p>
+    <p class="time">12-18 05:15</p>
+  </div>
+  <p class="zh">OpenAI 发布首份<a class="kw" href="https://x.com/OpenAI/status/2133672576673026071">公益影响力报告（Public Benefit Impact Report）</a>，系统汇报公司在推动前沿 AI 进步、广泛分配 AI 收益及安全保护等四大目标上践行「确保 AGI 造福全人类」使命的进展。</p>
+  <div class="receipts"><a href="https://x.com/OpenAI/status/2133672576673026071">原帖</a></div>
+</article>
+
+<article class="entry" id="e-44">
+  <div class="byline">
+    <p class="name">ChatGPT Dots 登陆 Apple Watch 并支持 iPhone 原生应用联动<span class="src">@ChatGPT</span></p>
+    <p class="time">12-18 10:24</p>
+  </div>
+  <p class="zh">ChatGPT 宣布 <a class="kw" href="https://x.com/ChatGPT/status/2133750211990425714">Dots</a> 功能正式推送至 Apple Watch，同时支持在 iPhone 上协助处理提醒事项、闹钟等日常原生应用，并在 Mac 端优化了全局任意位置快速呼出体验。</p>
+  <div class="receipts"><a href="https://x.com/ChatGPT/status/2133750211990425714">原帖</a></div>
+</article>
+
+<article class="entry" id="e-45">
+  <div class="byline">
+    <p class="name">OpenAI Devs：Exa 插件将智能体网页搜索带入 ChatGPT 与 Codex<span class="src">@OpenAIDevs</span></p>
+    <p class="time">12-18 06:28</p>
+  </div>
+  <p class="zh">OpenAI Developers 推介 <a class="kw" href="https://x.com/OpenAIDevs/status/2133690825628688765">Exa 插件</a>，为 ChatGPT 与 Codex 注入智能体网页搜索能力；Exa 团队亦基于 OpenAI 模型构建了评估智能体全网寻答能力的基准 <a class="kw" href="https://x.com/OpenAIDevs/status/2133690825628688765">ATLAS</a>。</p>
+  <div class="receipts"><a href="https://x.com/OpenAIDevs/status/2133690825628688765">原帖</a></div>
+</article>
+
+<article class="entry" id="e-46">
+  <div class="byline">
+    <p class="name">Grok Bot 本月新增 150+ 连接器，支持一键接入 Google Workspace / M365<span class="src">@bot</span></p>
+    <p class="time">12-18 07:18</p>
+  </div>
+  <p class="zh"><a class="kw" href="https://x.com/bot/status/2133703414232367600">Grok Bot</a> 宣布本月已新增超过 150 个新连接器，并支持一键连接整个 Google Workspace 或 Microsoft 365 账户。</p>
+  <div class="receipts"><a href="https://x.com/bot/status/2133703414232367600">原帖</a></div>
+</article>
+
+<article class="entry" id="e-47">
+  <div class="byline">
+    <p class="name">Manus 推出统一 Creations 视图集中搜索与管理生成文件<span class="src">@ManusAI</span></p>
+    <p class="time">12-18 23:00</p>
+  </div>
+  <p class="zh">Manus 上线统一 <a class="kw" href="https://x.com/ManusAI/status/2133940368773189666">Creations 视图</a>，将智能体生成的全部产物集中收纳并支持快速检索，避免用户在冗长任务记录中反复翻找单个文件。</p>
+  <div class="receipts"><a href="https://x.com/ManusAI/status/2133940368773189666">原帖</a></div>
+</article>
+
+<p class="grp" id="g-48">Follow Builders 精选</p>
+<article class="entry" id="e-49">
+  <div class="byline">
+    <p class="name">swyx 评 Thinky 交互模型 API 与 Devin Bots 评测体系<span class="src">@swyx</span></p>
+    <p class="time">12-18 09:57</p>
+  </div>
+  <p class="zh">swyx 称赞 <a class="kw" href="https://x.com/swyx/status/2133743419722019090">Thinky</a> 是当前最令人兴奋的美国新锐实验室，指出其是紧随 Gemini Live Duplex 与 OpenAI Skydive 之后唯一推出交互模型 API 的新锐团队；同日他也发文肯定了 Devin Bots 背后的评测体系。</p>
+  <div class="receipts"><a href="https://x.com/swyx/status/2133743419722019090">原帖</a></div>
+</article>
+
+<article class="entry" id="e-50">
+  <div class="byline">
+    <p class="name">Guillermo Rauch：Vercel Workflows 支持捕获超长周期 Agent 运行序列<span class="src">@rauchg</span></p>
+    <p class="time">12-18 07:55</p>
+  </div>
+  <p class="zh">Vercel CEO Guillermo Rauch 表示，<a class="kw" href="https://x.com/rauchg/status/2133712718234583402">Vercel Workflows</a> 现已支持捕获无限复杂且长周期的执行序列（如复杂 Agent 运行流程），并分享了自己的首个 Workflow 应用。</p>
+  <div class="receipts"><a href="https://x.com/rauchg/status/2133712718234583402">原帖</a></div>
+</article>
+
+<article class="entry" id="e-51">
+  <div class="byline">
+    <p class="name">Amjad Masad 推荐假期前用 Replit 安全扫描 Agent 闭环巡检代码库<span class="src">@amasad</span></p>
+    <p class="time">12-18 01:29</p>
+  </div>
+  <p class="zh">Replit CEO Amjad Masad 建议开发者在假期前运行 <a class="kw" href="https://x.com/amasad/status/2133615533434294637">Replit 安全扫描智能体集群</a>，通过「扫描—验证—自动修复」闭环提前排查代码库隐患。</p>
+  <div class="receipts"><a href="https://x.com/amasad/status/2133615533434294637">原帖</a></div>
+</article>
+
+<article class="entry" id="e-52">
+  <div class="byline">
+    <p class="name">Dan Shipper：GPT-6.3 Astra Persistent 在文字编辑实测中领先<span class="src">@danshipper</span></p>
+    <p class="time">12-18 04:15</p>
+  </div>
+  <p class="zh">Every 联合创始人 Dan Shipper 分享前沿评测团队的新结果，称 <a class="kw" href="https://x.com/danshipper/status/2133657300233748901">GPT-6.3 Astra Persistent</a> 在文字编辑（copy editing）对比测试中表现优于 Astra 6.3 High 与 Astra 6.2。</p>
+  <div class="receipts"><a href="https://x.com/danshipper/status/2133657300233748901">原帖</a></div>
+</article>
+
+<article class="entry" id="e-53">
+  <div class="byline">
+    <p class="name">Garry Tan：比机器递归自我改进更重要的是人类如何借机自我提升<span class="src">@garrytan</span></p>
+    <p class="time">12-18 06:47</p>
+  </div>
+  <p class="zh">YC 总裁 Garry Tan 发帖表示，机器确实会走向<a class="kw" href="https://x.com/garrytan/status/2133695534070480973">递归自我改进</a>，但更重要的问题在于人类如何利用这些机器来实现自身的递归自我提升。</p>
+  <div class="receipts"><a href="https://x.com/garrytan/status/2133695534070480973">原帖</a></div>
+</article>
+
+<article class="entry" id="e-54">
+  <div class="byline">
+    <p class="name">Zara Zhang 推出 Pomelo 帮用户在 AI 趋同浪潮中表达独特审美<span class="src">@zarazhangrui</span></p>
+    <p class="time">12-18 07:26</p>
+  </div>
+  <p class="zh">Zara Zhang 推介新产品 <a class="kw" href="https://x.com/zarazhangrui/status/2133705426638393653">Pomelo</a>，称在 AI 让所有人趋于同质化的当下，Pomelo 旨在帮助用户发掘并表达个人独特品味，其免费版本即可构建并托管带域名的个人网站。</p>
+  <div class="receipts"><a href="https://x.com/zarazhangrui/status/2133705426638393653">原帖</a></div>
+</article>
+
+<p class="note">说明：已合并 Summer 关注名单（个人 11 个、官方 16 个，仅原创与引用帖）与 follow-builders feed-x.json 并按推文 ID 去重；同账号多条连续短帖已精选代表动态收录。</p>
+  <footer>
+    <div>AI DIGEST · 2026-12-19 · 时间均为北京时间</div>
+    <div>X 数据来自 X API 与 Follow Builders feed · <a href="https://github.com/zarazhangrui/follow-builders">github.com/zarazhangrui/follow-builders</a></div>
+  </footer>
+
+</div>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var ts=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function f(){var k=-1;for(var j=0;j<ts.length;j++){if(ts[j]&&ts[j].getBoundingClientRect().top<120)k=j;}ls.forEach(function(a,j){a.classList.toggle('on',j===k);});
+if(k>=0){var a=ls[k],t=a.closest('.toc');var r=a.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)t.scrollTop+=r.top-q.top-q.height/2;}}
+addEventListener('scroll',f,{passive:true});f();})();</script>
+</body>
+</html>
